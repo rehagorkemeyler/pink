@@ -14,7 +14,7 @@ window.SFX = (() => {
   ];
   // announcer lines (Michelle voice, ttsfree.com) in assets/voice/
   const VOICES = ['pick','giant','multi','gold','magnet','x2','ghost','jackpot','bonus','double','swapTop','copycat','robin','hole',
-    'reverse','shuffle','nuke','steal','give','bomb','zero','p50','p100','r2','r3','r4','win','t1','t2','t3','t4','t5'];
+    'reverse','shuffle','nuke','steal','give','bomb','p50','p100','r2','r3','r4','win','t1','t2','t3','t4','t5'];
   const LEVELS = [0, 0.35, 0.7, 1];
   let ctx = null, master = null, sfxLevel = 0.7, voiceOn = true, started = false;
   const buf = {};

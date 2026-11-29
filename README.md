@@ -26,7 +26,7 @@ mystery bubbles (Giant ball, Multi-ball, Golden pegs, Magnet, Double bucket, Gho
 The board grows every round: round 2 adds a 50 bucket and moving pegs, round 3 a 100 bucket and a glass shield,
 round 4 more moving pegs and two glass shields.
 Star buckets: 3 stars = pick a power card (3 to 5 cards). Cards work right away: bonus drops, Jackpot, Double it,
-Swap with #1, Copycat, Robin Hood, Black hole, Reverse, Score storm, Mega bomb, Bomb, Back to zero, Steal, Be kind.
+Swap with #1, Copycat, Robin Hood, Black hole, Reverse, Score storm, Mega bomb, Bomb, Steal, Be kind.
 93 questions that only test comparative forms: choose the word, fill the gap, spot the mistake, unscramble.
 
 ## Credits

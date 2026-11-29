@@ -579,8 +579,7 @@ const POWER = {
   nuke:   { name: 'MEGA BOMB!', short: 'Every other team −{nuke}', ic: '💥', w: 3, say: 'Mega bomb!' },
   steal:  { name: 'STEAL!', short: 'Take {steal} from a team', ic: '🦝', w: 1, say: 'Steal!' },
   give:   { name: 'BE KIND!', short: 'Give {give} to a team', ic: '🎁', w: 1, say: 'Be kind!' },
-  bomb:   { name: 'BOMB!', short: 'Oh no! You lose {bomb}', ic: '💣', w: 3, say: 'Oh no! Bomb!' },
-  zero:   { name: 'BACK TO ZERO!', short: 'Your score is now 0!', ic: '😱', w: 1, say: 'Back to zero!' }
+  bomb:   { name: 'BOMB!', short: 'Oh no! You lose {bomb}', ic: '💣', w: 3, say: 'Oh no! Bomb!' }
 };
 const powerText = (type, key) => POWER[type][key].replace(/\{(\w+)\}/g, (m, k) => AMT()[k]);
 
@@ -859,7 +858,7 @@ function powerCard(t) {
     const p = POWER[k];
     if (p.boost ? !S.powerups : !S.extra) return false;
     if (p.notLeader && isLeader) return false;
-    if ((k === 'double' || k === 'zero') && t.score < 10) return false;
+    if (k === 'double' && t.score < 10) return false;
     return true;
   });
   const n = pick([3, 4, 4, 5]), hand = [];
@@ -917,7 +916,6 @@ function applyCard(t, type) {
     case 'shuffle': { const sc = shuffle(teams.map(x => x.score)); teams.forEach((x, i) => x.score = sc[i]); A.play('shuffle'); A.play('shake'); shakeStage(); return done('Score storm! All scores are mixed up!', 'all'); }
     case 'nuke': { others.forEach(o => o.score = Math.max(0, o.score - a.nuke)); boom(); FX.burst(120, 960, 500, 1.4); return done(`MEGA BOMB! Every other team loses ${a.nuke}!`, 'all'); }
     case 'bomb': { const n = Math.min(t.score, a.bomb); t.score -= n; boom(); A.play('j_SAX01', { delay: .3 }); return done(`Boom! ${t.name} loses ${n} points.`, teams.indexOf(t)); }
-    case 'zero': { t.score = 0; boom(); A.play('j_SAX01', { delay: .3 }); return done(`Oh no! ${t.name} goes back to 0!`, teams.indexOf(t)); }
     case 'steal': return chooseTeam(`Steal ${a.steal} points from…`, o => { const n = Math.min(o.score, a.steal); o.score -= n; t.score += n; A.play('zap'); done(`${t.name} stole ${n} points from ${o.name}!`, 'all'); });
     case 'give': return chooseTeam(`Give ${a.give} points to…`, o => { o.score += a.give; A.play('j_NES12'); done(`So kind! ${o.name} gets ${a.give} points.`, teams.indexOf(o)); });
   }
@@ -926,7 +924,7 @@ function checkWin() {
   const best = teams.slice().sort((x, y) => y.score - x.score)[0];
   if (!G.active || best.score < S.target) return false;
   G.state = 'won'; clearTasks();
-  banner(best.name + ' WINS!', 'Reached ' + S.target + ' points!');
+  banner(best.mascot.toUpperCase() + ' WIN!', 'Reached ' + S.target + ' points!');
   const bi = teams.indexOf(best); A.play(best.name === 'Team ' + (bi + 1) ? 'vo_t' + (bi + 1) : 'vo_win'); A.fanfare(); FX.burst(150, 960, 500, 1.3);
   later(3200, endGame);
   return true;
@@ -945,9 +943,9 @@ function endGame() {
   G.active = false; G.state = 'winner'; clearTasks(); Board.removeBalls(); A.rollStop(); setOverlay('');
   const sorted = teams.map((t, i) => ({ t, i })).sort((a, b) => b.t.score - a.t.score);
   const top = sorted.slice(0, 3);
-  $('#podium').innerHTML = top.map((s, k) => `<div class="pod p${k + 1}"><div class="ball" style="background-image:url(${s.t.ballURL})"></div><div class="nm">${esc(s.t.name)}</div><div class="block"><b>${k + 1}</b><span>${s.t.score}</span></div></div>`).join('');
-  $('#winSub').textContent = sorted[0].t.score >= S.target ? `${sorted[0].t.name} reached ${S.target} points!` : 'Final scores';
-  $('#restList').innerHTML = sorted.slice(3).map((s, k) => `<div>${k + 4}. ${esc(s.t.name)} · ${s.t.score}</div>`).join('');
+  $('#podium').innerHTML = top.map((s, k) => `<div class="pod p${k + 1}"><div class="ball" style="background-image:url(${s.t.ballURL})"></div><div class="nm">${esc(s.t.mascot)}</div>${s.t.name !== 'Team ' + (s.i + 1) ? `<div class="tn">${esc(s.t.name)}</div>` : ''}<div class="block"><b>${k + 1}</b><span>${s.t.score}</span></div></div>`).join('');
+  $('#winSub').textContent = sorted[0].t.score >= S.target ? `The ${sorted[0].t.mascot} reached ${S.target} points!` : 'Final scores';
+  $('#restList').innerHTML = sorted.slice(3).map((s, k) => `<div>${k + 4}. ${esc(s.t.mascot)} · ${s.t.score}</div>`).join('');
   showScreen('winner');
   A.musicPlay(D.WIN_MUSIC);
   const tie = sorted[1] && sorted[0].t.score === sorted[1].t.score;
