@@ -670,6 +670,8 @@ function setTurnInfo(t) { $('#turnInfo').textContent = t; }
 function startGame() {
   A.init();
   teams.forEach(t => { t.score = 0; t.power = false; });
+  // the Key Words Race winner(s) start Plink-oh! with a power-up (used once)
+  if (Array.isArray(window.LESSON_BONUS)) { window.LESSON_BONUS.forEach(i => { if (teams[i]) teams[i].power = true; }); window.LESSON_BONUS = null; }
   G.usedPairs = new Set();
   G.active = true; G.round = 1; G.turn = 0; G.paused = false; G.clock = 0; G.level = 0; G.bonus = false; G.boost = null;
   G.deck = [];
