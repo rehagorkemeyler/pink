@@ -22,24 +22,26 @@
 .btn[disabled]{opacity:.4;pointer-events:none}
 .btn.sq{padding:16px;min-width:84px}
 
-/* ---------- warm-up ---------- */
+/* ---------- warm-up: mystery animal ---------- */
 .wu{display:flex;flex-direction:column;align-items:center;width:100%}
-.vsrow{display:flex;align-items:center;gap:40px;margin-top:26px}
-.vcard{margin:0;width:620px;background:#fff;border:6px solid var(--navy);border-radius:32px;box-shadow:0 12px 0 var(--navy);overflow:hidden;animation:deal .5s backwards}
-.vcard.l{transform:rotate(-2deg)}.vcard.r{transform:rotate(2deg);animation-delay:.12s}
-.vcard .lp{height:320px}
-.vcard figcaption{font-family:var(--head);font-size:50px;text-align:center;padding:4px 0 10px;text-transform:capitalize}
-.vs{width:130px;height:130px;border-radius:50%;background:var(--red);border:6px solid var(--navy);box-shadow:0 8px 0 var(--navy);display:flex;align-items:center;justify-content:center;font-family:var(--head);font-size:56px;color:#fff;-webkit-text-stroke:6px var(--navy);paint-order:stroke fill;animation:vspulse 1.6s ease-in-out infinite}
-@keyframes vspulse{50%{transform:scale(1.1) rotate(-6deg)}}
-.askrow{margin-top:26px}
-.ask{font-family:var(--head);font-size:56px;background:#fff;border:6px solid var(--navy);border-radius:999px;box-shadow:0 8px 0 var(--navy);padding:8px 48px 14px}
-.ask b{font-weight:400;color:var(--blue)}
-.model{margin-top:22px;font-family:var(--serif);font-size:52px;background:var(--navy);color:#fff;border-radius:24px;padding:12px 40px;visibility:hidden;transform:scale(.6);opacity:0;transition:transform .35s cubic-bezier(.2,1.5,.4,1),opacity .2s}
-.model.show{visibility:visible;transform:none;opacity:1}
-.model b{color:var(--yellow);font-weight:400}
+.mframe{position:relative;margin-top:22px;width:1000px;height:520px;border:8px solid var(--navy);border-radius:40px;box-shadow:0 14px 0 var(--navy);overflow:hidden;background:#fff}
+.mzoom{position:absolute;inset:0;transition:transform .9s cubic-bezier(.3,1.1,.4,1),filter .9s}
+.mzoom .lp{width:100%;height:100%}
+.mzoom .lp .emo{font-size:300px}
+.mq{position:absolute;right:28px;top:20px;width:110px;height:110px;border-radius:50%;background:var(--yellow);border:6px solid var(--navy);box-shadow:0 7px 0 var(--navy);display:flex;align-items:center;justify-content:center;font-family:var(--head);font-size:80px;color:#fff;-webkit-text-stroke:7px var(--navy);paint-order:stroke fill;animation:vspulse 1.6s ease-in-out infinite;transition:opacity .3s}
+.mq.hide{opacity:0}
+.mlevel{position:absolute;left:28px;top:28px;display:flex;gap:10px}
+.mlevel i{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.6);border:4px solid var(--navy)}
+.mlevel i.on{background:var(--green)}
+.mans{margin-top:22px;display:flex;align-items:center;gap:26px;background:var(--navy);color:#fff;border-radius:28px;padding:12px 36px;visibility:hidden;opacity:0;transform:scale(.6);transition:transform .35s cubic-bezier(.2,1.5,.4,1),opacity .2s}
+.mans.show{visibility:visible;opacity:1;transform:none}
+.mname{font-family:var(--head);font-size:58px;color:var(--yellow)}
+.mfact{font-family:var(--serif);font-size:40px}
+.mfact b{color:var(--yellow);font-weight:400}
 .wnav{position:absolute;bottom:44px;display:flex;align-items:center;gap:24px}
 .wcount{font-family:var(--head);font-size:40px;min-width:120px;text-align:center}
 .hintline{position:absolute;bottom:8px;margin:0;font-size:20px;font-weight:600;opacity:.6}
+@keyframes vspulse{50%{transform:scale(1.1) rotate(-6deg)}}
 
 /* ---------- race: rules ---------- */
 .rr,.re{display:flex;flex-direction:column;align-items:center;width:100%}
