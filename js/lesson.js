@@ -81,7 +81,7 @@ function warmToggle() { W.shown = !W.shown; A.play(W.shown ? 'confirm_up' : 'cli
    2. KEY WORDS: everyone writes, 3-2-1 show, say it together
    ========================================================= */
 const SKIP = new Set(['sloth', 'koala', 'flamingo', 'chameleon', 'polarbear', 'camel']);
-const R = { started: false, phase: 'rules', n: 8, secs: 20, deck: [], i: 0, t: 0, timer: null, step: 'write', lastSec: -1 };
+const R = { started: false, phase: 'rules', n: 8, secs: 15, deck: [], i: 0, t: 0, timer: null, step: 'write', lastSec: -1 };
 const race = document.createElement('section');
 race.id = 'race'; race.className = 'screen lesson';
 $('#stage').insertBefore(race, $('#options'));
@@ -123,7 +123,7 @@ function renderRules() {
       </div>
     </div>`;
   $('#rN').onclick = () => { const v = [8, 10, 12, 6]; R.n = v[(v.indexOf(R.n) + 1) % v.length]; A.play('select'); renderRules(); };
-  $('#rS').onclick = () => { const v = [20, 30, 15]; R.secs = v[(v.indexOf(R.secs) + 1) % v.length]; A.play('select'); renderRules(); };
+  $('#rS').onclick = () => { const v = [15, 20, 30]; R.secs = v[(v.indexOf(R.secs) + 1) % v.length]; A.play('select'); renderRules(); };
   $('#rGo').onclick = startRace;
 }
 function startRace() {
