@@ -339,3 +339,17 @@ kbd{background:#fff;border:3px solid var(--navy);border-radius:8px;padding:0 8px
 .winsub{margin:-14px 0 0;font-family:var(--head);font-size:46px;color:var(--navy)}
 
 .team .pw{font-size:24px;letter-spacing:2px;color:#fff;-webkit-text-stroke:2px var(--navy);paint-order:stroke fill;animation:pulse 1s infinite;display:inline-block}
+/* bigger question content so the back row can read it */
+.qbody{gap:22px}
+.pic{width:430px;height:440px}
+.pic .emo{font-size:220px}
+.pic label{font-size:36px;padding:4px 20px;bottom:14px}
+.pic.single{width:520px;height:380px}
+.prompt{font-size:64px;max-width:1000px}
+.prompt small{font-size:36px}
+.opt{font-size:54px;padding:14px 36px;min-width:210px}
+.tile{font-size:46px;padding:8px 22px}
+.pics{gap:20px}
+.pic{width:390px}
+.prompt{font-size:60px}
+.prompt small{font-size:44px}
