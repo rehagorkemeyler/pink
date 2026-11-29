@@ -146,3 +146,24 @@
 .donebox p{margin:6px 0;font-size:44px;font-weight:600}
 .donebox p.big{font-family:var(--head);font-weight:400;font-size:64px}
 .donebox b{color:var(--orange,#FF8A00);font-weight:400}
+/* bigger Key Words card so the back row can read it */
+#race .rmid{gap:50px;margin-top:18px}
+#race .bigcard{width:1180px;height:800px}
+#race .bpics{gap:20px}
+#race .bpics figure{width:500px;border-width:6px;border-radius:28px}
+#race .bpics .lp{height:390px}
+#race .bpics .lp .emo{font-size:210px}
+#race .bpics figcaption{font-size:54px;padding:2px 0 8px}
+#race .bvs{width:104px;height:104px;font-size:52px}
+#race .bf .bw{padding-top:22px;gap:16px}
+#race .bq{font-size:62px}
+#race .bword{font-size:88px;padding:0 40px 8px;border-width:6px;border-radius:24px}
+#race .bb b{font-size:160px;-webkit-text-stroke:14px var(--navy)}
+#race .bb p{font-size:58px}
+#race .bb .rtag{font-size:44px;padding:4px 30px}
+#race .rside{width:440px;gap:30px}
+#race .rtimer{width:270px;height:270px}
+#race .rtimer span{font-size:120px}
+#race .rtip{font-size:36px}
+#race .rtip b{font-size:56px}
+#race .rnum{font-size:36px}
