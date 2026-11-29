@@ -122,3 +122,19 @@
 .rfoot{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:24px}
 .rfoot .opt{border:4px solid var(--navy);border-radius:16px;background:#F3F4FF;font-size:28px;font-weight:600;padding:10px 20px;color:var(--navy)}
 .rfoot .opt b{color:var(--blue)}
+
+/* race card front: two animals + sentence */
+.bpics{display:flex;align-items:center;justify-content:center;gap:14px;padding:18px 18px 0}
+.bpics figure{margin:0;width:320px;border:5px solid var(--navy);border-radius:22px;overflow:hidden;background:#fff}
+.bpics .lp{height:230px}
+.bpics .lp .emo{font-size:130px}
+.bpics figcaption{font-family:var(--head);font-size:36px;text-align:center;padding:2px 0 6px}
+.bvs{font-family:var(--head);font-size:40px;color:#fff;background:var(--red);border:5px solid var(--navy);border-radius:50%;width:78px;height:78px;display:flex;align-items:center;justify-content:center;flex:none}
+.bf .bw{height:auto;padding-top:14px;gap:10px}
+.bq{margin:0;font-size:40px;font-weight:600;text-align:center}
+.bq u{text-decoration:none;color:var(--blue);letter-spacing:2px}
+.bword{font-family:var(--head);font-size:56px;background:var(--yellow);border:5px solid var(--navy);border-radius:18px;padding:0 26px 6px;line-height:1.2}
+.bf{display:flex;flex-direction:column;justify-content:center}
+.bpics{padding-top:0}
+.bpics .lp{height:260px}
+.bq{font-size:44px}

@@ -94,8 +94,9 @@ function buildDeck(n) {
   while (out.length < n) { let added = false; for (const r of order) { const w = by[r] && by[r].pop(); if (w && out.length < n) { out.push(w); added = true; } } if (!added) break; }
   return shuffle(out);
 }
-const PTS = 10, FAST = 5;
-function cardPoints(m) { const pts = Array(5).fill(0); m.forEach((ti, k) => pts[ti] += PTS + (k === 0 ? FAST : 0)); return pts; }
+const PTS = 10;
+const gapped = w => esc(w.ex).replace(esc(w.comp), '<u>______</u>');
+function cardPoints(m) { const pts = Array(5).fill(0); m.forEach(ti => pts[ti] += PTS); return pts; }
 function totals() { const tot = Array(5).fill(0); R.marks.forEach(m => cardPoints(m).forEach((p, i) => tot[i] += p)); return tot; }
 
 function renderRace() {
@@ -111,12 +112,12 @@ function renderRules() {
       <div class="howbox big">
         <h3>How to play</h3>
         <table class="howt">
-          <tr><td class="ic">👥</td><td><b>5 teams.</b> One paper and one pen for each team.</td></tr>
-          <tr><td class="ic">🦒</td><td>Look at the animal and the word: <span class="ex">tall</span></td></tr>
-          <tr><td class="ic">✏️</td><td>Write the comparative in <b>${R.secs} seconds</b>: <span class="ex">taller</span></td></tr>
-          <tr><td class="ic">✋</td><td>Finished? <b>Raise your paper.</b> Stay in your seat!</td></tr>
-          <tr><td class="ic">⭐</td><td>Correct = <b class="g">+${PTS}</b> &nbsp;·&nbsp; First correct team = <b class="g">+${FAST} more</b></td></tr>
-          <tr><td class="ic">🏆</td><td>The winner starts Plink-oh! with a <b class="o">✦ power-up</b>.</td></tr>
+          <tr><td class="ic">👥</td><td><b>5 teams.</b> <b>Everyone</b> writes on their own paper.</td></tr>
+          <tr><td class="ic">🦒</td><td>Look at the two animals and the word: <span class="ex">tall</span></td></tr>
+          <tr><td class="ic">✏️</td><td>A giraffe is <span class="ex">taller</span> than a horse. You have <b>${R.secs} seconds</b>.</td></tr>
+          <tr><td class="ic">✋</td><td>Finished? <b>Raise your hand.</b> Stay in your seat!</td></tr>
+          <tr><td class="ic">⭐</td><td>The <b>first correct hand</b> gets <b class="g">+${PTS}</b> for their team.</td></tr>
+          <tr><td class="ic">🏆</td><td>The winner team starts Plink-oh! with a <b class="o">✦ power-up</b>.</td></tr>
         </table>
         <div class="rfoot">
           <button class="opt" id="rN">Cards: <b>${R.n}</b></button>
@@ -162,15 +163,15 @@ function renderCard() {
       <div class="rtop"><span class="rnum">Card ${R.i + 1} / ${R.deck.length}</span></div>
       <div class="rmid">
         <div class="bigcard ${R.shown ? 'flip' : ''}" style="--c:${c}" id="bigCard"><div>
-          <div class="bf">${photo(w.a, 'big')}<div class="bw"><small>Write the comparative!</small><b>${esc(w.base)}</b></div></div>
+          <div class="bf"><div class="bpics"><figure>${photo(w.a)}<figcaption>${esc(D.nameOf(w.a))}</figcaption></figure><span class="bvs">VS</span><figure>${photo(w.b)}<figcaption>${esc(D.nameOf(w.b))}</figcaption></figure></div><div class="bw"><p class="bq">${gapped(w)}</p><span class="bword">${esc(w.base)}</span></div></div>
           <div class="bb"><span class="rtag">${esc(D.RULES[w.rule].label)}</span><b>${esc(w.comp)}</b><p>${esc(w.ex)}</p></div>
         </div></div>
         <div class="rside">
           <div class="rtimer ${R.shown ? 'done' : ''}"><svg viewBox="0 0 140 140"><circle cx="70" cy="70" r="60" class="bgc"/><circle cx="70" cy="70" r="60" id="rring" class="fg"/></svg><span id="rsec">${Math.ceil(R.t)}</span></div>
           ${R.shown
-            ? `<p class="rtip">Tap the teams with the correct answer.<br><b>Tap the fastest team first!</b></p>
+            ? `<p class="rtip">Who was first and correct?<br><b>Tap their team.</b></p>
                <button class="btn blue" id="rNext">${R.i === R.deck.length - 1 ? 'See the winner!' : 'Next card'}<svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button>`
-            : `<p class="rtip">Write it on your paper!<br>Raise it when you finish.</p>
+            : `<p class="rtip">Write it on your paper!<br>Finished? Raise your hand.</p>
                <button class="btn green" id="rShow">Show the answer</button>`}
         </div>
       </div>
@@ -179,7 +180,7 @@ function renderCard() {
         return `<button class="rteam ${k >= 0 ? 'ok' : ''}" data-i="${i}" style="--tc:${t.color}">
           <span class="ball" style="background-image:url(${t.ballURL})"></span>
           <span class="nm">${esc(t.name)}</span><span class="sc">${tot[i]}</span>
-          ${k >= 0 ? `<span class="plus">+${pts[i]}${k === 0 ? ' ⚡' : ''}</span>` : ''}
+          ${k >= 0 ? `<span class="plus">+${pts[i]}</span>` : ''}
         </button>`; }).join('')}</div>
     </div>`;
   paintTimer();
@@ -194,7 +195,7 @@ function showAnswer() {
 function markTeam(i) {
   if (!R.shown) return;
   const m = R.marks[R.i], k = m.indexOf(i);
-  if (k >= 0) { m.splice(k, 1); A.play('click'); } else { m.push(i); A.play(m.length === 1 ? 'powerup' : 'confirm_up'); }
+  if (k >= 0) { m.splice(k, 1); A.play('click'); } else { m.length = 0; m.push(i); A.play('powerup'); }
   renderCard();
 }
 function nextCard() {
