@@ -32,6 +32,6 @@ Swap with #1, Copycat, Robin Hood, Black hole, Reverse, Score storm, Mega bomb, 
 ## Credits
 - Animal photos: Wikimedia Commons (free licences). They load from the internet; without internet the game shows animal icons.
 - Music: OpenGameArt, CC0 ("Joyful Jungle", "Back In The 80s" by HoliznaCC0, "Happy Beat", "Jungle Thriller").
-- Sound effects and game-show voice: Kenney (kenney.nl), CC0.
+- Sound effects and game-show voice: Kenney (kenney.nl), CC0. Announcer lines: "Michelle" voice from ttsfree.com.
 - Fonts: Lilita One, Fredoka, Bree Serif (SIL Open Font License).
 - Physics: Matter.js (MIT).

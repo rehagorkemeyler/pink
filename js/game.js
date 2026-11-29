@@ -270,8 +270,8 @@ const Board = (() => {
     if (type === 'magnet') d.magnet = true;
     if (type === 'x2') d.x2 = true;
     if (type === 'ghost') d.ghost = true;
-    if (!quiet) A.play('powerup');
-    banner(POWER[type].name, POWER[type].short); A.say(POWER[type].say || POWER[type].name);
+    banner(POWER[type].name, POWER[type].short);
+    if (!quiet) { A.play('powerup'); A.play('vo_' + type); }
   }
   function split(ball) {
     const p = ball.body.position;
@@ -327,9 +327,8 @@ const Board = (() => {
     burst(bu.x, bu.y, '#FF5CF0', 30); burst(bu.x, bu.y, '#FFE45C', 20);
     const avail = ['giant', 'multi', 'gold', 'magnet', 'x2', 'ghost'].filter(t => !(t === 'giant' && ball.r > 30) && !(t === 'magnet' && d.magnet) && !(t === 'x2' && d.x2) && !(t === 'gold' && d.gold) && !(t === 'ghost' && d.ghost));
     const t = pick(avail.length ? avail : ['multi']);
-    if (t === 'multi') split(ball); else applyBoost(t, true);
-    if (t === 'multi') { banner(POWER.multi.name, POWER.multi.short); A.say(POWER.multi.say); }
-    A.play('powerup');
+    if (t === 'multi') { split(ball); banner(POWER.multi.name, POWER.multi.short); A.play('powerup'); A.play('vo_multi'); }
+    else applyBoost(t, false);
   }
 
   function landBall(ball) {
@@ -339,7 +338,7 @@ const Board = (() => {
     const shown = d.mini ? 0 : bk.val * (d.x2 ? 2 : 1);
     floatText(d.mini ? 'pegs only' : '+' + shown, slotX(slot), BTOP - 40, '#fff', d.mini ? 50 : 96);
     burst(slotX(slot), BTOP + 30, ['#4EE29A', '#FFD23F', '#FF5C8A', '#5AA2FF'], 46, true);
-    if (!d.mini) { A.play(['j_NES14', 'j_SAX02', 'j_STEEL02', 'j_STEEL02', 'j_STEEL02'][bk.rank]); if (bk.rank >= 3) { A.fanfare(); st.shake = 8; A.say(bk.val + ' points!'); } }
+    if (!d.mini) { A.play(['j_NES14', 'j_SAX02', 'j_STEEL02', 'j_STEEL02', 'j_STEEL02'][bk.rank]); if (bk.rank >= 3) { A.fanfare(); st.shake = 8; if (!S.low) A.play(bk.val === 100 ? 'vo_p100' : 'vo_p50', { delay: .5 }); } }
     else A.play('pluck');
     if (bk.stars && !d.mini && (S.powerups || S.extra)) { d.stars += bk.stars; later(500, () => A.play('j_PIZZA04')); }
   }
@@ -689,7 +688,7 @@ function beginTurn() {
     G.level = lvIdx; G.state = 'levelup';
     Board.reset(lv); updateScores();
     setOverlay(`<div class="intro levelup"><p class="lvtag">ROUND ${G.round}</p><h2>The board is changing!</h2><p>${esc(lv.news)}</p></div>`);
-    A.fanfare(); A.whoosh(); A.say('Round ' + G.round + '! ' + lv.news.replace(/!/g, '.'));
+    A.fanfare(); A.whoosh(); A.play('vo_r' + (lvIdx + 1), { delay: .3 });
     later(4200, introTurn);
     return;
   }
@@ -871,14 +870,14 @@ function powerCard(t) {
   setOverlay(`<div class="pc"><h2>PICK A POWER CARD!</h2><p>${esc(t.name)}, choose one card. Good luck!</p>
     <div class="cards c${hand.length}">${hand.map((h, i) => `<div class="card" data-i="${i}"><div class="f"><span>?</span></div><div class="b"><div class="ic">${POWER[h].ic}</div><h4>${POWER[h].name}</h4><p>${esc(powerText(h, 'short'))}</p></div></div>`).join('')}</div>
     <div id="pcAfter" style="min-height:120px;display:flex;flex-direction:column;align-items:center;gap:16px"></div></div>`);
-  A.play('shuffle'); A.say('Pick a power card!');
+  A.play('shuffle'); A.play('vo_pick', { delay: .2 });
   let chosen = false;
   overlay.querySelectorAll('.card').forEach(c => c.addEventListener('click', () => {
     if (chosen) return; chosen = true;
     const type = hand[+c.dataset.i];
     A.rollStart(); A.play('select');
     c.classList.add('chosen');
-    later(1200, () => { A.rollStop(true); c.classList.add('flip'); A.whoosh(); A.say(POWER[type].say); });
+    later(1200, () => { A.rollStop(true); c.classList.add('flip'); A.whoosh(); A.play('vo_' + type); });
     later(2300, () => overlay.querySelectorAll('.card').forEach(o => { if (o !== c) o.classList.add('flip', 'dim'); }));
     later(2500, () => applyCard(t, type));
   }));
@@ -928,7 +927,7 @@ function checkWin() {
   if (!G.active || best.score < S.target) return false;
   G.state = 'won'; clearTasks();
   banner(best.name + ' WINS!', 'Reached ' + S.target + ' points!');
-  A.say(best.name + ' wins!'); A.fanfare(); FX.burst(150, 960, 500, 1.3);
+  const bi = teams.indexOf(best); A.play(best.name === 'Team ' + (bi + 1) ? 'vo_t' + (bi + 1) : 'vo_win'); A.fanfare(); FX.burst(150, 960, 500, 1.3);
   later(3200, endGame);
   return true;
 }
@@ -1035,7 +1034,7 @@ function renderCredits() {
   $('#creditText').innerHTML = `
     <h4>Animal photos</h4><p>Wikimedia Commons, free licences (CC BY / CC BY-SA / public domain). Click a name to see the photographer and licence: ${files}.</p>
     <h4>Music (CC0, OpenGameArt)</h4><p>${D.MUSIC.map(m => `<a href="${m.page}" target="_blank" rel="noopener">${esc(m.name)}</a>`).join(', ')} ("Back In The 80s" by HoliznaCC0), <a href="https://opengameart.org/content/joyful-jungle" target="_blank" rel="noopener">Joyful Jungle (climax)</a>.</p>
-    <h4>Sound effects & voice (CC0)</h4><p>Kenney: Interface Sounds, Casino Audio, Sci-fi Sounds, Music Jingles, Voiceover Pack. <a href="https://kenney.nl" target="_blank" rel="noopener">kenney.nl</a></p>
+    <h4>Sound effects & voice</h4><p>Kenney (CC0): Interface Sounds, Casino Audio, Sci-fi Sounds, Music Jingles, Voiceover Pack. <a href="https://kenney.nl" target="_blank" rel="noopener">kenney.nl</a>. Announcer lines: "Michelle" voice made with <a href="https://ttsfree.com" target="_blank" rel="noopener">TTSFree</a>.</p>
     <h4>Physics</h4><p><a href="https://brm.io/matter-js/" target="_blank" rel="noopener">Matter.js</a> (MIT licence).</p>
     <h4>Game idea</h4><p>Inspired by the Plink-oh! game mode on Baamboozle. Made for an A2 6th-grade comparatives lesson.</p>`;
 }

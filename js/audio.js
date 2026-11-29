@@ -12,6 +12,9 @@ window.SFX = (() => {
     'stack','shake','shuffle','spike','powerup','zap','boom','slime','confirm_up',
     'j_NES12','j_PIZZA02','j_SAX02','j_STEEL02','j_NES14','j_PIZZA04','j_PIZZA01','j_SAX01','j_NES11'
   ];
+  // announcer lines (Michelle voice, ttsfree.com) in assets/voice/
+  const VOICES = ['pick','giant','multi','gold','magnet','x2','ghost','jackpot','bonus','double','swapTop','copycat','robin','hole',
+    'reverse','shuffle','nuke','steal','give','bomb','zero','p50','p100','r2','r3','r4','win','t1','t2','t3','t4','t5'];
   const LEVELS = [0, 0.35, 0.7, 1];
   let ctx = null, master = null, sfxLevel = 0.7, voiceOn = true, started = false;
   const buf = {};
@@ -22,10 +25,11 @@ window.SFX = (() => {
       ctx = new (window.AudioContext || window.webkitAudioContext)();
       master = ctx.createGain(); master.gain.value = sfxLevel; master.connect(ctx.destination);
     } catch (e) { ctx = null; }
-    NAMES.forEach(load);
+    NAMES.forEach(n => load(n));
+    VOICES.forEach(v => load('vo_' + v, 'assets/voice/' + v + '.mp3'));
   }
-  async function load(n) {
-    const url = 'assets/sfx/' + n + '.mp3';
+  async function load(n, path) {
+    const url = path || 'assets/sfx/' + n + '.mp3';
     if (ctx && location.protocol !== 'file:') {
       try {
         const r = await fetch(url); if (!r.ok) throw 0;
@@ -40,7 +44,7 @@ window.SFX = (() => {
 
   function play(n, o = {}) {
     if (sfxLevel <= 0) return;
-    if (n.startsWith('v_') && !voiceOn) return;
+    if ((n.startsWith('v_') || n.startsWith('vo_')) && !voiceOn) return;
     const b = buf[n]; if (!b) return;
     const rate = o.rate || 1, gain = o.gain == null ? 1 : o.gain;
     if (b.el) {
