@@ -47,7 +47,7 @@ const TEAM_DEF = [
   { skin: 'frog', mascot: 'Frogs', color: '#1FAA59' }
 ];
 const savedNames = store.get('names', null);
-const teams = TEAM_DEF.map((t, i) => ({ ...t, name: (savedNames && savedNames[i]) || 'Team ' + (i + 1), score: 0, stars: 0, boosts: [] }));
+const teams = TEAM_DEF.map((t, i) => ({ ...t, name: (savedNames && savedNames[i] && !/^Team \d+$/.test(savedNames[i])) ? savedNames[i] : t.mascot, score: 0, stars: 0, boosts: [] }));
 
 function seeded(s) { return () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 function makeSkin(type) {
@@ -699,7 +699,7 @@ function introTurn() {
   $('#roundNo').textContent = G.round;
   const t = cur();
   setTurnInfo(t.name + ' — get ready!');
-  setOverlay(`<div class="intro"><div class="bigball" style="background-image:url(${t.ballURL})"><span>${esc(t.name)}</span></div><p>${esc(t.mascot)}, it's your turn!</p></div>`);
+  setOverlay(`<div class="intro"><div class="bigball" style="background-image:url(${t.ballURL})"><span>${esc(t.name)}</span></div><p>Your turn, ${esc(t.name)}!</p></div>`);
   A.play('v_ready', { delay: .25 }); A.play('j_NES12', { delay: .9, gain: .8 });
   const go = () => { if (G.state !== 'intro') return; S.questions ? showQuestion() : startAim(false); };
   overlay.querySelector('.intro').addEventListener('click', go);
@@ -924,8 +924,8 @@ function checkWin() {
   const best = teams.slice().sort((x, y) => y.score - x.score)[0];
   if (!G.active || best.score < S.target) return false;
   G.state = 'won'; clearTasks();
-  banner(best.mascot.toUpperCase() + ' WIN!', 'Reached ' + S.target + ' points!');
-  const bi = teams.indexOf(best); A.play(best.name === 'Team ' + (bi + 1) ? 'vo_t' + (bi + 1) : 'vo_win'); A.fanfare(); FX.burst(150, 960, 500, 1.3);
+  banner(best.name.toUpperCase() + ' WIN!', 'Reached ' + S.target + ' points!');
+  A.play('vo_win'); A.fanfare(); FX.burst(150, 960, 500, 1.3);
   later(3200, endGame);
   return true;
 }
@@ -943,9 +943,9 @@ function endGame() {
   G.active = false; G.state = 'winner'; clearTasks(); Board.removeBalls(); A.rollStop(); setOverlay('');
   const sorted = teams.map((t, i) => ({ t, i })).sort((a, b) => b.t.score - a.t.score);
   const top = sorted.slice(0, 3);
-  $('#podium').innerHTML = top.map((s, k) => `<div class="pod p${k + 1}"><div class="ball" style="background-image:url(${s.t.ballURL})"></div><div class="nm">${esc(s.t.mascot)}</div>${s.t.name !== 'Team ' + (s.i + 1) ? `<div class="tn">${esc(s.t.name)}</div>` : ''}<div class="block"><b>${k + 1}</b><span>${s.t.score}</span></div></div>`).join('');
-  $('#winSub').textContent = sorted[0].t.score >= S.target ? `The ${sorted[0].t.mascot} reached ${S.target} points!` : 'Final scores';
-  $('#restList').innerHTML = sorted.slice(3).map((s, k) => `<div>${k + 4}. ${esc(s.t.mascot)} · ${s.t.score}</div>`).join('');
+  $('#podium').innerHTML = top.map((s, k) => `<div class="pod p${k + 1}"><div class="ball" style="background-image:url(${s.t.ballURL})"></div><div class="nm">${esc(s.t.name)}</div><div class="block"><b>${k + 1}</b><span>${s.t.score}</span></div></div>`).join('');
+  $('#winSub').textContent = sorted[0].t.score >= S.target ? `${sorted[0].t.name} reached ${S.target} points!` : 'Final scores';
+  $('#restList').innerHTML = sorted.slice(3).map((s, k) => `<div>${k + 4}. ${esc(s.t.name)} · ${s.t.score}</div>`).join('');
   showScreen('winner');
   A.musicPlay(D.WIN_MUSIC);
   const tie = sorted[1] && sorted[0].t.score === sorted[1].t.score;
@@ -1039,8 +1039,8 @@ function renderCredits() {
 
 /* ---------- title screen ---------- */
 function renderTeamSetup() {
-  $('#teamSetup').innerHTML = teams.map((t, i) => `<div class="tset" style="--tc:${t.color};animation-delay:${i * .08}s"><div class="ball" style="background-image:url(${t.ballURL})"></div><input value="${esc(t.name)}" maxlength="12" data-i="${i}" aria-label="Team ${i + 1} name"><small>${t.mascot}</small></div>`).join('');
-  $$('#teamSetup input').forEach(inp => inp.addEventListener('input', () => { teams[+inp.dataset.i].name = inp.value.trim() || 'Team ' + (+inp.dataset.i + 1); store.set('names', teams.map(t => t.name)); renderScores(); }));
+  $('#teamSetup').innerHTML = teams.map((t, i) => `<div class="tset" style="--tc:${t.color};animation-delay:${i * .08}s"><div class="ball" style="background-image:url(${t.ballURL})"></div><input value="${esc(t.name)}" maxlength="12" data-i="${i}" aria-label="Team ${i + 1} name"><small>Team ${i + 1}</small></div>`).join('');
+  $$('#teamSetup input').forEach(inp => inp.addEventListener('input', () => { teams[+inp.dataset.i].name = inp.value.trim() || teams[+inp.dataset.i].mascot; store.set('names', teams.map(t => t.name)); renderScores(); }));
 }
 function renderOrbit() {
   const spots = [[110, 130], [330, 90], [1600, 90], [1810, 260], [90, 470], [1840, 540], [150, 800], [400, 970], [1530, 960], [1790, 820], [300, 330], [1620, 360]];
