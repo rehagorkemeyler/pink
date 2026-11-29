@@ -854,11 +854,25 @@ function showResult(d) {
 function powerCard(t) {
   G.state = 'power';
   const leaderScore = Math.max(...teams.map(o => o.score)), isLeader = t.score === leaderScore;
+  // only offer cards that actually change something right now
+  const a = AMT(), others = teams.filter(o => o !== t), scores = teams.map(o => o.score);
+  const gap = leaderScore - t.score, spread = Math.max(...scores) - Math.min(...scores);
+  const othersPts = others.reduce((sum, o) => sum + Math.min(o.score, a.nuke), 0);
+  const useful = {
+    double: t.score >= a.bonus / 2,
+    swapTop: gap >= a.bonus / 2, copycat: gap >= a.bonus / 2,
+    robin: gap >= a.bonus / 2 && leaderScore >= a.robin / 2,
+    hole: leaderScore >= a.bonus / 2,
+    reverse: spread >= a.bonus, shuffle: spread >= a.bonus,
+    nuke: othersPts >= a.nuke,
+    steal: others.some(o => o.score >= a.steal / 2),
+    bomb: t.score > 0
+  };
   const pool = Object.keys(POWER).filter(k => {
     const p = POWER[k];
     if (p.boost ? !S.powerups : !S.extra) return false;
     if (p.notLeader && isLeader) return false;
-    if (k === 'double' && t.score < 10) return false;
+    if (k in useful && !useful[k]) return false;
     return true;
   });
   const n = pick([3, 4, 4, 5]), hand = [];
