@@ -12,7 +12,7 @@ const photo = (k, cls = '') => `<div class="lp ${cls}"><img src="${D.IMG[k]}" al
 const art = k => (/^[aeiou]/i.test(D.nameOf(k)) ? 'An ' : 'A ') + D.nameOf(k);
 
 /* ---------------- step bar ---------------- */
-const STEPS = [['warmup', 'Warm-up'], ['race', 'Key Words Race'], ['title', 'Plink-oh!']];
+const STEPS = [['warmup', 'Warm-up'], ['race', 'Key Words'], ['title', 'Plink-oh!']];
 function stepBar(cur) {
   return `<nav class="stepbar">${STEPS.map(([id, label], i) =>
     `<button class="${id === cur ? 'on' : ''}" data-step="${id}"><i>${i + 1}</i>${label}</button>`).join('<span class="sep"></span>')}</nav>`;
@@ -78,10 +78,10 @@ function warmGo(d) {
 function warmToggle() { W.shown = !W.shown; A.play(W.shown ? 'confirm_up' : 'click'); if (W.shown) A.chime(); renderWarm(); }
 
 /* =========================================================
-   2. KEY WORDS RACE: 5 teams write the comparative
+   2. KEY WORDS: everyone writes, 3-2-1 show, say it together
    ========================================================= */
 const SKIP = new Set(['sloth', 'koala', 'flamingo', 'chameleon', 'polarbear', 'camel']);
-const R = { started: false, phase: 'rules', n: 8, secs: 20, deck: [], i: 0, t: 0, timer: null, shown: false, marks: [], lastSec: -1 };
+const R = { started: false, phase: 'rules', n: 8, secs: 20, deck: [], i: 0, t: 0, timer: null, step: 'write', lastSec: -1 };
 const race = document.createElement('section');
 race.id = 'race'; race.className = 'screen lesson';
 $('#stage').insertBefore(race, $('#options'));
@@ -94,10 +94,7 @@ function buildDeck(n) {
   while (out.length < n) { let added = false; for (const r of order) { const w = by[r] && by[r].pop(); if (w && out.length < n) { out.push(w); added = true; } } if (!added) break; }
   return shuffle(out);
 }
-const PTS = 10;
 const gapped = w => esc(w.ex).replace(esc(w.comp), '<u>______</u>');
-function cardPoints(m) { const pts = Array(5).fill(0); m.forEach(ti => pts[ti] += PTS); return pts; }
-function totals() { const tot = Array(5).fill(0); R.marks.forEach(m => cardPoints(m).forEach((p, i) => tot[i] += p)); return tot; }
 
 function renderRace() {
   R.started = true;
@@ -108,21 +105,20 @@ function renderRace() {
 function renderRules() {
   race.innerHTML = `${stepBar('race')}
     <div class="rr">
-      <h2 class="lh">Key Words Race</h2>
+      <h2 class="lh">Key Words</h2>
       <div class="howbox big">
         <h3>How to play</h3>
         <table class="howt">
-          <tr><td class="ic">👥</td><td><b>5 teams.</b> <b>Everyone</b> writes on their own paper.</td></tr>
-          <tr><td class="ic">🦒</td><td>Look at the two animals and the word: <span class="ex">tall</span></td></tr>
-          <tr><td class="ic">✏️</td><td>A giraffe is <span class="ex">taller</span> than a horse. You have <b>${R.secs} seconds</b>.</td></tr>
-          <tr><td class="ic">✋</td><td>Finished? <b>Raise your hand.</b> Stay in your seat!</td></tr>
-          <tr><td class="ic">⭐</td><td>The <b>first correct hand</b> gets <b class="g">+${PTS}</b> for their team.</td></tr>
-          <tr><td class="ic">🏆</td><td>The winner team starts Plink-oh! with a <b class="o">✦ power-up</b>.</td></tr>
+          <tr><td class="ic">👀</td><td>Look at the two animals and the word: <span class="ex">tall</span></td></tr>
+          <tr><td class="ic">✏️</td><td>Write the answer in your notebook: <span class="ex">taller</span></td></tr>
+          <tr><td class="ic">⏱️</td><td>You have <b>${R.secs} seconds</b>. Do not show it yet!</td></tr>
+          <tr><td class="ic">🙌</td><td><b>3, 2, 1, Show!</b> Everyone shows their notebook.</td></tr>
+          <tr><td class="ic">🗣️</td><td>Check the answer and say it together!</td></tr>
         </table>
         <div class="rfoot">
           <button class="opt" id="rN">Cards: <b>${R.n}</b></button>
           <button class="opt" id="rS">Time: <b>${R.secs} sec</b></button>
-          <button class="btn green big" id="rGo"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>Start the race!</button>
+          <button class="btn green big" id="rGo"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>Let's start!</button>
         </div>
       </div>
     </div>`;
@@ -131,11 +127,11 @@ function renderRules() {
   $('#rGo').onclick = startRace;
 }
 function startRace() {
-  R.deck = buildDeck(R.n); R.i = 0; R.marks = R.deck.map(() => []); R.phase = 'card';
+  R.deck = buildDeck(R.n); R.i = 0; R.phase = 'card';
   A.play('v_ready'); A.whoosh(); newCard();
 }
 function newCard() {
-  R.shown = false; R.t = R.secs; R.lastSec = -1;
+  R.step = 'write'; R.t = R.secs; R.lastSec = -1;
   renderCard(); startTimer();
 }
 function startTimer() {
@@ -147,7 +143,7 @@ function startTimer() {
     paintTimer();
     const s = Math.ceil(R.t);
     if (s !== R.lastSec) { R.lastSec = s; if (s <= 3 && s > 0) A.play('v_' + s); else if (s <= 6 && s > 0) A.play('tick'); }
-    if (R.t === 0) { clearInterval(R.timer); A.play('error'); showAnswer(); }
+    if (R.t === 0) { clearInterval(R.timer); showTime(); }
   }, 100);
 }
 function paintTimer() {
@@ -157,70 +153,57 @@ function paintTimer() {
   sec.textContent = Math.ceil(R.t);
 }
 function renderCard() {
-  const w = R.deck[R.i], c = D.RULES[w.rule].color, m = R.marks[R.i], tot = totals(), pts = cardPoints(m);
+  const w = R.deck[R.i], c = D.RULES[w.rule].color, st = R.step;
+  const side = st === 'write'
+    ? `<p class="rtip">Write it in your notebook!<br>Do not show it yet.</p>
+       <button class="btn yellow" id="rAct">Stop the time</button>`
+    : st === 'show'
+    ? `<p class="rtip">Everyone, show your notebook!</p>
+       <button class="btn green" id="rAct">Show the answer</button>`
+    : `<p class="rtip">Say it together!<br><b>${esc(w.comp)}!</b></p>
+       <button class="btn blue" id="rAct">${R.i === R.deck.length - 1 ? 'Finish' : 'Next card'}<svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button>`;
   race.innerHTML = `${stepBar('race')}
     <div class="rc">
       <div class="rtop"><span class="rnum">Card ${R.i + 1} / ${R.deck.length}</span></div>
       <div class="rmid">
-        <div class="bigcard ${R.shown ? 'flip' : ''}" style="--c:${c}" id="bigCard"><div>
+        <div class="bigcard ${st === 'answer' ? 'flip' : ''}" style="--c:${c}" id="bigCard"><div>
           <div class="bf"><div class="bpics"><figure>${photo(w.a)}<figcaption>${esc(D.nameOf(w.a))}</figcaption></figure><span class="bvs">VS</span><figure>${photo(w.b)}<figcaption>${esc(D.nameOf(w.b))}</figcaption></figure></div><div class="bw"><p class="bq">${gapped(w)}</p><span class="bword">${esc(w.base)}</span></div></div>
           <div class="bb"><span class="rtag">${esc(D.RULES[w.rule].label)}</span><b>${esc(w.comp)}</b><p>${esc(w.ex)}</p></div>
         </div></div>
         <div class="rside">
-          <div class="rtimer ${R.shown ? 'done' : ''}"><svg viewBox="0 0 140 140"><circle cx="70" cy="70" r="60" class="bgc"/><circle cx="70" cy="70" r="60" id="rring" class="fg"/></svg><span id="rsec">${Math.ceil(R.t)}</span></div>
-          ${R.shown
-            ? `<p class="rtip">Who was first and correct?<br><b>Tap their team.</b></p>
-               <button class="btn blue" id="rNext">${R.i === R.deck.length - 1 ? 'See the winner!' : 'Next card'}<svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button>`
-            : `<p class="rtip">Write it on your paper!<br>Finished? Raise your hand.</p>
-               <button class="btn green" id="rShow">Show the answer</button>`}
+          <div class="rtimer ${st !== 'write' ? 'done' : ''}"><svg viewBox="0 0 140 140"><circle cx="70" cy="70" r="60" class="bgc"/><circle cx="70" cy="70" r="60" id="rring" class="fg"/></svg><span id="rsec">${Math.ceil(R.t)}</span></div>
+          ${side}
         </div>
       </div>
-      <div class="rteams ${R.shown ? 'pick' : ''}">${teams().map((t, i) => {
-        const k = m.indexOf(i);
-        return `<button class="rteam ${k >= 0 ? 'ok' : ''}" data-i="${i}" style="--tc:${t.color}">
-          <span class="ball" style="background-image:url(${t.ballURL})"></span>
-          <span class="nm">${esc(t.name)}</span><span class="sc">${tot[i]}</span>
-          ${k >= 0 ? `<span class="plus">+${pts[i]}</span>` : ''}
-        </button>`; }).join('')}</div>
+      ${st === 'show' ? '<div class="showbig">SHOW!</div>' : ''}
     </div>`;
   paintTimer();
-  if ($('#rShow')) $('#rShow').onclick = () => { clearInterval(R.timer); showAnswer(); };
-  if ($('#rNext')) $('#rNext').onclick = nextCard;
-  $$('.rteam').forEach(b => b.onclick = () => markTeam(+b.dataset.i));
+  $('#rAct').onclick = raceAct;
 }
-function showAnswer() {
-  if (R.shown) return;
-  R.shown = true; A.play('pluck'); A.chime(); renderCard();
-}
-function markTeam(i) {
-  if (!R.shown) return;
-  const m = R.marks[R.i], k = m.indexOf(i);
-  if (k >= 0) { m.splice(k, 1); A.play('click'); } else { m.length = 0; m.push(i); A.play('powerup'); }
-  renderCard();
+function showTime() { clearInterval(R.timer); R.t = 0; R.step = 'show'; A.play('open'); A.play('v_go'); renderCard(); }
+function raceAct() {
+  if (R.step === 'write') showTime();
+  else if (R.step === 'show') { R.step = 'answer'; A.play('pluck'); A.chime(); renderCard(); }
+  else nextCard();
 }
 function nextCard() {
   if (R.i < R.deck.length - 1) { R.i++; A.whoosh(); newCard(); }
   else { clearInterval(R.timer); R.phase = 'end'; renderEnd(); }
 }
-function winners() { const tot = totals(), best = Math.max(...tot); return best > 0 ? tot.map((v, i) => v === best ? i : -1).filter(i => i >= 0) : []; }
 function renderEnd() {
-  const tot = totals(), T = teams(), order = T.map((t, i) => i).sort((a, b) => tot[b] - tot[a]), win = winners();
   race.innerHTML = `${stepBar('race')}
     <div class="re">
-      <h2 class="lh">Race results</h2>
-      <div class="rank">${order.map((i, k) => `
-        <div class="rrow ${win.includes(i) ? 'win' : ''}" style="--tc:${T[i].color};animation-delay:${(order.length - k) * .12}s">
-          <b class="pos">${k + 1}</b><span class="ball" style="background-image:url(${T[i].ballURL})"></span>
-          <span class="nm">${esc(T[i].name)}</span><span class="sc">${tot[i]}</span>
-          ${win.includes(i) ? '<span class="bonus">✦ power-up in Plink-oh!</span>' : ''}
-        </div>`).join('')}</div>
+      <h2 class="lh">Great job!</h2>
+      <div class="donebox">
+        <p>Now you know the key words.</p>
+        <p class="big">Are you ready for <b>Plink-oh!</b>?</p>
+      </div>
       <div class="title-btns">
-        <button class="btn yellow" id="rAgain">Race again</button>
+        <button class="btn yellow" id="rAgain">Play again</button>
         <button class="btn green big" id="rPlink"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>Go to Plink-oh!</button>
       </div>
     </div>`;
-  A.fanfare(); A.play(win.length > 1 ? 'v_its_a_tie' : 'v_congratulations', { delay: .6 });
-  window.LESSON_BONUS = win;
+  A.fanfare(); A.play('v_congratulations', { delay: .6 });
   $('#rAgain').onclick = () => { R.phase = 'rules'; A.play('click'); renderRules(); };
   $('#rPlink').onclick = () => goStep('title');
 }
@@ -239,9 +222,7 @@ document.addEventListener('keydown', e => {
     else if (e.key === 'ArrowLeft') warmGo(-1);
     else if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); warmToggle(); }
   } else if (race.classList.contains('show') && R.phase === 'card') {
-    if ((e.key === ' ' || e.key === 'Enter') && !R.shown) { e.preventDefault(); clearInterval(R.timer); showAnswer(); }
-    else if ((e.key === 'Enter' || e.key === 'ArrowRight') && R.shown) { e.preventDefault(); nextCard(); }
-    else if (R.shown && /^[1-5]$/.test(e.key)) markTeam(+e.key - 1);
+    if (e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowRight') { e.preventDefault(); raceAct(); }
   }
 });
 renderWarm();

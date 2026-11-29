@@ -138,3 +138,11 @@
 .bpics{padding-top:0}
 .bpics .lp{height:260px}
 .bq{font-size:44px}
+.showbig{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%) rotate(-6deg);font-family:var(--head);font-size:240px;color:#fff;-webkit-text-stroke:18px var(--navy);paint-order:stroke fill;text-shadow:0 14px 0 var(--navy);pointer-events:none;animation:showpop .6s cubic-bezier(.2,1.6,.4,1) both, showfade .5s 1.6s forwards}
+@keyframes showpop{from{transform:translate(-50%,-50%) scale(.2) rotate(-20deg);opacity:0}}
+@keyframes showfade{to{opacity:0;transform:translate(-50%,-50%) scale(1.3) rotate(-6deg)}}
+.rtip b{color:var(--blue);font-family:var(--head);font-weight:400;font-size:44px}
+.donebox{margin:50px 0 40px;background:#fff;border:6px solid var(--navy);border-radius:32px;box-shadow:0 12px 0 var(--navy);padding:30px 70px;text-align:center}
+.donebox p{margin:6px 0;font-size:44px;font-weight:600}
+.donebox p.big{font-family:var(--head);font-weight:400;font-size:64px}
+.donebox b{color:var(--orange,#FF8A00);font-weight:400}
