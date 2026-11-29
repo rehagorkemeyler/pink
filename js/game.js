@@ -47,7 +47,7 @@ const TEAM_DEF = [
   { skin: 'frog', mascot: 'Frogs', color: '#1FAA59' }
 ];
 const savedNames = store.get('names', null);
-const teams = TEAM_DEF.map((t, i) => ({ ...t, name: (savedNames && savedNames[i] && !/^Team \d+$/.test(savedNames[i])) ? savedNames[i] : t.mascot, score: 0, stars: 0, boosts: [] }));
+const teams = TEAM_DEF.map((t, i) => ({ ...t, name: (savedNames && savedNames[i] && !/^Team \d+$/.test(savedNames[i])) ? savedNames[i] : t.mascot, score: 0, power: false }));
 
 function seeded(s) { return () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 function makeSkin(type) {
@@ -228,9 +228,9 @@ const Board = (() => {
     const prev = sameN ? st.buckets.map(b => b.slot) : null;
     st.nB = n; buildDividers(n);
     const order = shuffle([...Array(n).keys()]);
-    const starRanks = Math.max(2, n - 2);
+    const sparkRanks = shuffle([...Array(n - 1).keys()]).slice(0, n >= 4 ? 2 : 1);
     st.buckets = vals.map((v, i) => ({ val: v, rank: i, slot: order[i], from: prev ? prev[i] : order[i],
-      stars: i < starRanks ? (Math.random() < .15 ? 3 : Math.random() < .55 ? 1 : 2) : 0 }));
+      stars: sparkRanks.includes(i) ? 3 : 0 }));
     st.flashes = Array(n).fill(0);
     st.shuffleT = sameN ? 0 : 1;
     // glass shields over the best buckets
@@ -340,7 +340,7 @@ const Board = (() => {
     burst(slotX(slot), BTOP + 30, ['#4EE29A', '#FFD23F', '#FF5C8A', '#5AA2FF'], 46, true);
     if (!d.mini) { A.play(['j_NES14', 'j_SAX02', 'j_STEEL02', 'j_STEEL02', 'j_STEEL02'][bk.rank]); if (bk.rank >= 3) { A.fanfare(); st.shake = 8; if (!S.low) A.play(bk.val === 100 ? 'vo_p100' : 'vo_p50', { delay: .5 }); } }
     else A.play('pluck');
-    if (bk.stars && !d.mini && (S.powerups || S.extra)) { d.stars += bk.stars; later(500, () => A.play('j_PIZZA04')); }
+    if (bk.stars && !d.mini && (S.powerups || S.extra)) { d.stars = 1; later(500, () => A.play('j_PIZZA04')); }
   }
 
   /* ---- step ---- */
@@ -610,7 +610,7 @@ function updateScores(bumpI) {
     el.classList.toggle('now', G.active && i === G.turn);
     el.classList.toggle('lead', max > 0 && t.score === max);
     const showStars = S.powerups || S.extra;
-    el.querySelector('.stars').innerHTML = showStars ? [0, 1, 2].map(s => STAR(s < t.stars)).join('') : '';
+    el.querySelector('.stars').innerHTML = showStars && t.power ? '<span class="pw" title="Power-up ready">✦✦✦</span>' : '';
     if (bumpI === i || bumpI === 'all') { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }
   });
   updateRace();
@@ -669,7 +669,8 @@ function setTurnInfo(t) { $('#turnInfo').textContent = t; }
 
 function startGame() {
   A.init();
-  teams.forEach(t => { t.score = 0; t.stars = 0; t.boosts = []; });
+  teams.forEach(t => { t.score = 0; t.power = false; });
+  G.usedPairs = new Set();
   G.active = true; G.round = 1; G.turn = 0; G.paused = false; G.clock = 0; G.level = 0; G.bonus = false; G.boost = null;
   G.deck = [];
   clearTasks();
@@ -707,14 +708,25 @@ function introTurn() {
 }
 
 /* ---------- questions ---------- */
+// Questions never repeat until the whole bank has been used (remembered between games on this computer),
+// and the same two animals do not come twice in one game.
+const pairOf = q => [q.a, q.b].sort().join('+');
 function nextQ() {
+  let used = store.get('usedQ', []);
   if (!G.deck.length) {
-    const pool = D.Q.slice();
-    // interleave types so the same type rarely repeats
-    G.deck = shuffle(pool.slice());
-    for (let i = 1; i < G.deck.length; i++) if (G.deck[i].t === G.deck[i - 1].t) { const j = G.deck.findIndex((q, k) => k > i && q.t !== G.deck[i - 1].t); if (j > 0) [G.deck[i], G.deck[j]] = [G.deck[j], G.deck[i]]; }
+    let idx = D.Q.map((q, i) => i).filter(i => !used.includes(i));
+    if (idx.length < 10) { used = []; idx = D.Q.map((q, i) => i); }
+    G.deck = shuffle(idx);
   }
-  return G.deck.shift();
+  if (!G.usedPairs) G.usedPairs = new Set();
+  const last = G.q;
+  let k = G.deck.findIndex(i => !G.usedPairs.has(pairOf(D.Q[i])) && (!last || D.Q[i].t !== last.t));
+  if (k < 0) k = G.deck.findIndex(i => !G.usedPairs.has(pairOf(D.Q[i])));
+  if (k < 0) k = 0;
+  const i = G.deck.splice(k, 1)[0];
+  G.usedPairs.add(pairOf(D.Q[i]));
+  used.push(i); store.set('usedQ', used);
+  return D.Q[i];
 }
 function gapHTML(s, fill) { return esc(s).replace('____', `<span class="gap">${fill ? esc(fill) : '&nbsp;'}</span>`); }
 
@@ -805,8 +817,9 @@ function verdict(ok) {
     A.play('v_correct'); A.play('j_NES12', { delay: .2 });
     const r = $('#boardWrap').getBoundingClientRect(), sr = stage.getBoundingClientRect();
     FX.burst(90, (r.left - sr.left + r.width / 2) / stageScale, 520);
-    banner('CORRECT!', 'Now drop your ball!');
-    later(2700, () => startAim(false));
+    const t = cur(), usePower = t.power && (S.powerups || S.extra);
+    banner('CORRECT!', usePower ? 'Time for your power-up!' : 'Now drop your ball!');
+    later(2700, () => { if (usePower) { t.power = false; updateScores(); powerCard(t); } else startAim(false); });
   } else {
     A.play('v_wrong'); A.play('j_PIZZA01', { delay: .2 });
     if (S.consol) { banner('OOPS!', 'Mini drop: pegs only'); later(2700, () => startAim(true)); }
@@ -818,7 +831,7 @@ function verdict(ok) {
 function startAim(mini, boost) {
   setOverlay(''); G.mini = mini; G.state = 'aim'; G.boost = boost || null;
   if (!boost) { Board.st.shuffleT = 0; Board.shuffleSound(); }
-  setTurnInfo(cur().name + (boost ? ': BONUS DROP!' : ': pick a zone!'));
+  setTurnInfo(cur().name + (boost ? ': power drop!' : ': pick a zone!'));
 }
 function showResult(d) {
   const t = d.team;
@@ -837,16 +850,14 @@ function showResult(d) {
     t.score += total; updateScores(teams.indexOf(t));
     if (checkWin()) return;
     if (total >= (S.low ? 5 : 50)) { A.fanfare(); FX.burst(60, 960, 300); }
-    if (d.stars > 0) {
-      t.stars += d.stars;
-      banner('+' + d.stars + ' STAR' + (d.stars > 1 ? 'S' : '') + '!', t.stars >= 3 ? 'POWER CARD unlocked!' : (3 - t.stars) + ' more for a power card');
-      A.play('j_PIZZA04');
+    const earned = d.stars > 0 && !t.power;
+    if (earned) {
+      t.power = true;
+      banner('POWER-UP WON!', 'Use it on your next turn!');
+      A.play('j_PIZZA04'); A.play('powerup', { delay: .3 });
     }
     updateScores();
-    later(d.stars ? 2600 : 1300, () => {
-      if (!G.bonus && t.stars >= 3 && (S.powerups || S.extra)) { t.stars -= 3; updateScores(); powerCard(t); }
-      else { setOverlay(''); nextTurn(); }
-    });
+    later(earned ? 2900 : 1300, () => { setOverlay(''); nextTurn(); });
   });
 }
 
@@ -899,10 +910,10 @@ function shakeStage() { const sb = $('#boardWrap'); sb.classList.remove('quake')
 function applyCard(t, type) {
   const a = AMT(), after = $('#pcAfter'), others = teams.filter(o => o !== t);
   const leader = () => teams.reduce((m, o) => o.score > m.score ? o : m, teams[0]);
-  const finish = () => { if (G.state !== 'power') return; tasks = tasks.filter(x => x !== G.pcT); setOverlay(''); if (!checkWin()) nextTurn(); };
+  const finish = () => { if (G.state !== 'power') return; tasks = tasks.filter(x => x !== G.pcT); setOverlay(''); if (!checkWin()) startAim(false); };
   const done = (msg, bump) => {
     updateScores(bump);
-    after.innerHTML = `<p style="margin:0;font-size:38px">${esc(msg)}</p><button class="btn green mid" id="pcGo">Continue</button>`;
+    after.innerHTML = `<p style="margin:0;font-size:38px">${esc(msg)}</p><button class="btn green mid" id="pcGo">Drop your ball</button>`;
     $('#pcGo').addEventListener('click', finish);
     G.pcT = later(6000, finish);
   };
@@ -913,9 +924,9 @@ function applyCard(t, type) {
   const big = () => { A.fanfare(); A.play('j_STEEL02'); FX.burst(110, 960, 420, 1.2); };
   const boom = () => { A.play('boom'); A.play('spike', { delay: .1 }); shakeStage(); };
   if (POWER[type].boost) {
-    after.innerHTML = `<p style="margin:0;font-size:40px">BONUS DROP right now with ${esc(POWER[type].name)}</p>`;
+    after.innerHTML = `<p style="margin:0;font-size:40px">Your ball gets ${esc(POWER[type].name)} Drop it now!</p>`;
     A.play('powerup');
-    later(2600, () => { G.bonus = true; startAim(false, type); });
+    later(2600, () => startAim(false, type));
     return;
   }
   const L = leader();

@@ -25,9 +25,10 @@ Drop zones (5/7/10), pegs (+1 each, they pop), lucky zones (pegs ×2), shuffling
 mystery bubbles (Giant ball, Multi-ball, Golden pegs, Magnet, Double bucket, Ghost ball).
 The board grows every round: round 2 adds a 50 bucket and moving pegs, round 3 a 100 bucket and a glass shield,
 round 4 more moving pegs and two glass shields.
-Star buckets: 3 stars = pick a power card (3 to 5 cards). Cards work right away: bonus drops, Jackpot, Double it,
+Sparkle (✦) buckets win a power-up, like in Baamboozle: on the team's next turn, after a correct answer, they pick a power card (3 to 5 cards) before dropping: ball power-ups (Giant ball, Multi-ball, Magnet...), Jackpot, Double it,
 Swap with #1, Copycat, Robin Hood, Black hole, Reverse, Score storm, Mega bomb, Bomb, Steal, Be kind.
 93 questions that only test comparative forms: choose the word, fill the gap, spot the mistake, unscramble.
+Questions do not repeat until the whole bank is used (remembered on each computer), and the same two animals never come twice in one game.
 
 ## Credits
 - Animal photos: Wikimedia Commons (free licences). They load from the internet; without internet the game shows animal icons.

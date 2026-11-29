@@ -337,3 +337,5 @@ kbd{background:#fff;border:3px solid var(--navy);border-radius:8px;padding:0 8px
 #boardWrap.quake{animation:quake .7s}
 @keyframes quake{10%,50%,90%{transform:translate(-14px,6px) rotate(-1deg)}30%,70%{transform:translate(14px,-6px) rotate(1deg)}}
 .winsub{margin:-14px 0 0;font-family:var(--head);font-size:46px;color:var(--navy)}
+
+.team .pw{font-size:24px;letter-spacing:2px;color:#fff;-webkit-text-stroke:2px var(--navy);paint-order:stroke fill;animation:pulse 1s infinite;display:inline-block}
