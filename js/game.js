@@ -802,7 +802,7 @@ function reveal(auto, chosenBtn) {
   }
   const foot = $('#qfoot');
   foot.innerHTML = `<div class="answer ${auto === true ? 'ans-good' : ''}">${esc(ans)}</div>
-    <div class="qbtns"><button class="btn red" id="oopsBtn"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>Oops</button><button class="btn green" id="okBtn"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>Okay</button></div>`;
+    <div class="qbtns"><button class="btn red" id="oopsBtn"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>Oops</button><button class="btn green" id="okBtn"><svg class="tick" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>Okay</button></div>`;
   $('#oopsBtn').addEventListener('click', () => verdict(false));
   $('#okBtn').addEventListener('click', () => verdict(true));
   if (auto === true || auto === false) {

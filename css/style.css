@@ -353,3 +353,4 @@ kbd{background:#fff;border:3px solid var(--navy);border-radius:8px;padding:0 8px
 .pic{width:390px}
 .prompt{font-size:60px}
 .prompt small{font-size:44px}
+.btn svg.tick{fill:none;stroke:#fff;stroke-width:4;width:42px;height:42px;filter:drop-shadow(0 2px 0 var(--navy))}
