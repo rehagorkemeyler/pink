@@ -27,85 +27,61 @@ function goStep(id) {
 document.addEventListener('click', e => { const b = e.target.closest('[data-step]'); if (b) goStep(b.dataset.step); });
 
 /* =========================================================
-   1. WARM-UP: Mystery animal (zoom out, guess, learn a fact)
+   1. WARM-UP: look at two animals and compare them
    ========================================================= */
-const MYSTERY = [
-  { k: 'cheetah', fact: 'It can run about <b>110 km</b> an hour.', o: '50% 35%' },
-  { k: 'giraffe', fact: 'It is about <b>5 meters</b> tall.', o: '50% 25%' },
-  { k: 'elephant', fact: 'It weighs about <b>6,000 kg</b>.', o: '45% 40%' },
-  { k: 'penguin', fact: 'It <b>cannot fly</b>, but it can swim very well.', o: '50% 45%' },
-  { k: 'kangaroo', fact: 'It can jump about <b>8 meters</b>.', o: '50% 30%' },
-  { k: 'whale', fact: 'It is about <b>30 meters</b> long.', o: '50% 50%' },
-  { k: 'snail', fact: 'It moves about <b>50 meters</b> in one hour.', o: '50% 50%' },
-  { k: 'zebra', fact: 'Every zebra has <b>different stripes</b>.', o: '50% 40%' }
+const PAIRS = [
+  { a: 'elephant', b: 'mouse', adj: 'big', comp: 'bigger' },
+  { a: 'cheetah', b: 'tortoise', adj: 'fast', comp: 'faster' },
+  { a: 'giraffe', b: 'horse', adj: 'tall', comp: 'taller' },
+  { a: 'hippo', b: 'rabbit', adj: 'heavy', comp: 'heavier' },
+  { a: 'lion', b: 'cat', adj: 'strong', comp: 'stronger' },
+  { a: 'snake', b: 'frog', adj: 'long', comp: 'longer' },
+  { a: 'shark', b: 'goldfish', adj: 'dangerous', comp: 'more dangerous' },
+  { a: 'peacock', b: 'chicken', adj: 'colorful', comp: 'more colorful' }
 ];
-const ZOOM = [{ s: 4, b: 10 }, { s: 2.6, b: 5 }, { s: 1.6, b: 1.5 }, { s: 1, b: 0 }];
-const W = { i: 0, z: 0, shown: false };
+const W = { i: 0, shown: false };
 const warm = document.createElement('section');
 warm.id = 'warmup'; warm.className = 'screen lesson';
 $('#stage').insertBefore(warm, $('#options'));
 
 function renderWarm() {
-  const m = MYSTERY[W.i], last = W.z === ZOOM.length - 1;
+  const p = PAIRS[W.i];
   warm.innerHTML = `${stepBar('warmup')}
     <div class="wu">
-      <h2 class="lh">Mystery Animal</h2>
-      <p class="lsub">What animal is it? Say it in English!</p>
-      <div class="mframe ${W.shown ? 'solved' : ''}">
-        <div class="mzoom" id="mzoom" style="transform-origin:${m.o}">${photo(m.k)}</div>
-        <div class="mq ${W.shown ? 'hide' : ''}">?</div>
-        <div class="mlevel">${ZOOM.map((_, i) => `<i class="${i <= W.z ? 'on' : ''}"></i>`).join('')}</div>
+      <h2 class="lh">Look and compare!</h2>
+      <p class="lsub">Look at the two animals. What is different?</p>
+      <div class="vsrow">
+        <figure class="vcard l">${photo(p.a)}<figcaption>${esc(D.nameOf(p.a))}</figcaption></figure>
+        <div class="vs">VS</div>
+        <figure class="vcard r">${photo(p.b)}<figcaption>${esc(D.nameOf(p.b))}</figcaption></figure>
       </div>
-      <div class="mans ${W.shown ? 'show' : ''}">
-        <span class="mname">${esc(art(m.k))}!</span>
-        <span class="mfact">${m.fact}</span>
+      <div class="askrow">
+        <div class="ask">Which one is <b>${esc(p.adj)}</b>?</div>
       </div>
+      <div class="model ${W.shown ? 'show' : ''}">${esc(art(p.a))} is <b>${esc(p.comp)}</b> than ${esc(art(p.b).toLowerCase())}.</div>
       <div class="wnav">
         <button class="btn yellow sq" id="wPrev" aria-label="Previous" ${W.i === 0 ? 'disabled' : ''}><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button>
-        ${W.shown ? `<button class="btn blue" id="wNextBig">Next animal</button>`
-          : last ? `<button class="btn green" id="wShow">Who is it?</button>`
-          : `<button class="btn green" id="wZoom"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M7.5 10.5h6"/></svg>Zoom out</button>`}
-        <span class="wcount">${W.i + 1} / ${MYSTERY.length}</span>
-        <button class="btn yellow sq" id="wNext" aria-label="Next" ${W.i === MYSTERY.length - 1 ? 'disabled' : ''}><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button>
+        <button class="btn green" id="wShow">${W.shown ? 'Hide the sentence' : 'Show the sentence'}</button>
+        <span class="wcount">${W.i + 1} / ${PAIRS.length}</span>
+        <button class="btn yellow sq" id="wNext" aria-label="Next" ${W.i === PAIRS.length - 1 ? 'disabled' : ''}><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button>
       </div>
-      <p class="hintline">Teacher: zoom out step by step, students guess, then show the answer. Keys: Space, ← →</p>
+      <p class="hintline">Teacher: ask first, let them guess, then show the sentence. Keys: ← → and Space.</p>
     </div>`;
-  paintZoom();
   $('#wPrev').onclick = () => warmGo(-1);
   $('#wNext').onclick = () => warmGo(1);
-  if ($('#wZoom')) $('#wZoom').onclick = warmStep;
-  if ($('#wShow')) $('#wShow').onclick = warmStep;
-  if ($('#wNextBig')) $('#wNextBig').onclick = () => warmGo(1);
+  $('#wShow').onclick = warmToggle;
 }
-function paintZoom() {
-  const z = ZOOM[W.z], el = $('#mzoom'); if (!el) return;
-  el.style.transform = `scale(${z.s})`; el.style.filter = z.b ? `blur(${z.b}px)` : 'none';
-}
-function warmStep() {
-  if (W.shown) { warmGo(1); return; }
-  if (W.z < ZOOM.length - 1) { W.z++; A.play('pluck'); A.whoosh(false); renderWarmSoft(); return; }
-  W.shown = true; A.play('confirm_up'); A.chime(); renderWarm();
-}
-function renderWarmSoft() { renderWarm(); const el = $('#mzoom'); el.style.transition = 'none'; el.style.transform = `scale(${ZOOM[W.z - 1].s})`; el.style.filter = ZOOM[W.z - 1].b ? `blur(${ZOOM[W.z - 1].b}px)` : 'none'; el.offsetWidth; el.style.transition = ''; paintZoom(); }
 function warmGo(d) {
-  const n = W.i + d; if (n < 0 || n >= MYSTERY.length) return;
-  W.i = n; W.z = 0; W.shown = false; A.whoosh(d > 0); renderWarm();
+  const n = W.i + d; if (n < 0 || n >= PAIRS.length) return;
+  W.i = n; W.shown = false; A.play('pluck'); A.whoosh(d > 0); renderWarm();
 }
-const warmToggle = warmStep;
+function warmToggle() { W.shown = !W.shown; A.play(W.shown ? 'confirm_up' : 'click'); if (W.shown) A.chime(); renderWarm(); }
 
 /* =========================================================
    2. KEY WORDS RACE: 5 teams write the comparative
    ========================================================= */
-const RULE_INFO = [
-  { r: 'er', ex: ['tall', 'taller'], k: 'giraffe', note: 'Most short words' },
-  { r: 'r', ex: ['large', 'larger'], k: 'whale', note: 'Word ends in -e' },
-  { r: 'double', ex: ['big', 'bigger'], k: 'elephant', note: 'One vowel + one consonant' },
-  { r: 'ier', ex: ['heavy', 'heavier'], k: 'hippo', note: 'Word ends in -y' },
-  { r: 'more', ex: ['dangerous', 'more dangerous'], k: 'shark', note: 'Long words' },
-  { r: 'irregular', ex: ['good / bad', 'better / worse'], k: 'dog', note: 'Special words' }
-];
 const SKIP = new Set(['sloth', 'koala', 'flamingo', 'chameleon', 'polarbear', 'camel']);
-const R = { started: false, phase: 'rules', n: 10, secs: 20, deck: [], i: 0, t: 0, timer: null, shown: false, marks: [], lastSec: -1 };
+const R = { started: false, phase: 'rules', n: 8, secs: 20, deck: [], i: 0, t: 0, timer: null, shown: false, marks: [], lastSec: -1 };
 const race = document.createElement('section');
 race.id = 'race'; race.className = 'screen lesson';
 $('#stage').insertBefore(race, $('#options'));
@@ -132,26 +108,19 @@ function renderRules() {
   race.innerHTML = `${stepBar('race')}
     <div class="rr">
       <h2 class="lh">Key Words Race</h2>
-      <div class="rrgrid">
-        <div class="rulebox">
-          <h3>How do we make comparatives?</h3>
-          <div class="rules">${RULE_INFO.map(x => { const c = D.RULES[x.r].color; return `
-            <div class="rule" style="--c:${c}">${photo(x.k, 'sm')}<div><span class="rtag">${esc(D.RULES[x.r].label)}</span><b>${esc(x.ex[0])} → ${esc(x.ex[1])}</b><small>${esc(x.note)}</small></div></div>`; }).join('')}</div>
-        </div>
-        <div class="howbox">
-          <h3>How to play</h3>
-          <ol>
-            <li><i>1</i><span><b>5 teams.</b> Every team has one paper and one pen.</span></li>
-            <li><i>2</i><span>A card shows an <b>animal</b> and a <b>word</b>.</span></li>
-            <li><i>3</i><span>Write the <b>comparative</b>. You have <b>${R.secs} seconds</b>.</span></li>
-            <li><i>4</i><span>Finished? <b>Raise your paper!</b> Stay in your seat.</span></li>
-            <li><i>5</i><span>Correct = <b class="g">+${PTS}</b>. First correct team = <b class="g">+${FAST} bonus</b>.</span></li>
-            <li><i>6</i><span>The winner starts Plink-oh! with a <b class="o">✦ power-up</b>!</span></li>
-          </ol>
-          <div class="ropts">
-            <button class="opt" id="rN">Cards: <b>${R.n}</b></button>
-            <button class="opt" id="rS">Time: <b>${R.secs} sec</b></button>
-          </div>
+      <div class="howbox big">
+        <h3>How to play</h3>
+        <table class="howt">
+          <tr><td class="ic">👥</td><td><b>5 teams.</b> One paper and one pen for each team.</td></tr>
+          <tr><td class="ic">🦒</td><td>Look at the animal and the word: <span class="ex">tall</span></td></tr>
+          <tr><td class="ic">✏️</td><td>Write the comparative in <b>${R.secs} seconds</b>: <span class="ex">taller</span></td></tr>
+          <tr><td class="ic">✋</td><td>Finished? <b>Raise your paper.</b> Stay in your seat!</td></tr>
+          <tr><td class="ic">⭐</td><td>Correct = <b class="g">+${PTS}</b> &nbsp;·&nbsp; First correct team = <b class="g">+${FAST} more</b></td></tr>
+          <tr><td class="ic">🏆</td><td>The winner starts Plink-oh! with a <b class="o">✦ power-up</b>.</td></tr>
+        </table>
+        <div class="rfoot">
+          <button class="opt" id="rN">Cards: <b>${R.n}</b></button>
+          <button class="opt" id="rS">Time: <b>${R.secs} sec</b></button>
           <button class="btn green big" id="rGo"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>Start the race!</button>
         </div>
       </div>
