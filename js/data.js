@@ -197,5 +197,8 @@ window.PLINK_DATA = (() => {
   ];
   const WIN_MUSIC = 'assets/music/jungle-climax.mp3';
 
-  return { IMG, EMOJI, nameOf, WORDS, RULES, Q, TYPES, MUSIC, WIN_MUSIC };
+  // where the animal's face is in each photo, so crops keep it visible
+  const POS = { giraffe:'25% 0%', cat:'80% 5%', hippo:'0% 50%', owl:'50% 20%', goat:'85% 30%', whale:'30% 40%', monkey:'40% 30%' };
+  const posOf = k => POS[k] || '50% 50%';
+  return { IMG, EMOJI, nameOf, posOf, WORDS, RULES, Q, TYPES, MUSIC, WIN_MUSIC };
 })();

@@ -632,7 +632,7 @@ function banner(big, small) {
   const b = $('#banner'); b.innerHTML = esc(big) + (small ? `<small>${esc(small)}</small>` : '');
   b.classList.remove('go'); void b.offsetWidth; b.classList.add('go');
 }
-const pic = (key, extra = '') => `<div class="pic ${extra}"><img src="${D.IMG[key]}" alt="${esc(D.nameOf(key))}" draggable="false"><div class="emo">${D.EMOJI[key] || '🐾'}</div><label>${esc(D.nameOf(key))}</label></div>`;
+const pic = (key, extra = '') => `<div class="pic ${extra}"><img src="${D.IMG[key]}" alt="${esc(D.nameOf(key))}" draggable="false" style="object-position:${D.posOf(key)}"><div class="emo">${D.EMOJI[key] || '🐾'}</div><label>${esc(D.nameOf(key))}</label></div>`;
 const pics = q => `<div class="pics">${pic(q.a)}<div class="vs">VS</div>${pic(q.b)}</div>`;
 document.addEventListener('error', e => { const t = e.target; if (t && t.tagName === 'IMG' && t.parentNode) t.parentNode.classList.add('noimg'); }, true);
 

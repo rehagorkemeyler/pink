@@ -8,7 +8,7 @@ const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAl
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const teams = () => (window.PLINK_DEBUG && window.PLINK_DEBUG.teams) || [];
-const photo = (k, cls = '') => `<div class="lp ${cls}"><img src="${D.IMG[k]}" alt="${esc(D.nameOf(k))}" onerror="this.parentNode.classList.add('noimg')"><div class="emo">${D.EMOJI[k] || '🐾'}</div></div>`;
+const photo = (k, cls = '') => `<div class="lp ${cls}"><img src="${D.IMG[k]}" alt="${esc(D.nameOf(k))}" style="object-position:${D.posOf(k)}" onerror="this.parentNode.classList.add('noimg')"><div class="emo">${D.EMOJI[k] || '🐾'}</div></div>`;
 const art = k => (/^[aeiou]/i.test(D.nameOf(k)) ? 'An ' : 'A ') + D.nameOf(k);
 
 /* ---------------- step bar ---------------- */

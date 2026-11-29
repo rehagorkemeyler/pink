@@ -167,3 +167,11 @@
 #race .rtip{font-size:36px}
 #race .rtip b{font-size:56px}
 #race .rnum{font-size:36px}
+
+/* Great job screen: centered and big */
+#race .re{height:100%;justify-content:center;gap:10px}
+#race .re .lh{margin-top:60px;font-size:150px}
+#race .donebox{margin:40px 0 50px;padding:50px 100px}
+#race .donebox p{font-size:60px}
+#race .donebox p.big{font-size:96px}
+#race .re .title-btns{transform:scale(1.35)}
