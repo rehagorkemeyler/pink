@@ -1040,7 +1040,7 @@ document.addEventListener('fullscreenchange', () => { S.fullscreen = !!document.
 
 /* ---------- word bank ---------- */
 function renderWordBank() {
-  $('#wbLegend').innerHTML = Object.values(D.RULES).map(r => `<span style="background:${r.color}">${esc(r.label)}</span>`).join('');
+  $('#wbLegend').innerHTML = Object.entries(D.RULES).filter(([k]) => D.WORDS.some(w => w.rule === k)).map(([, r]) => `<span style="background:${r.color}">${esc(r.label)}</span>`).join('');
   $('#wbGrid').innerHTML = D.WORDS.map(w => { const c = D.RULES[w.rule].color; return `
     <div class="wcard" style="--c:${c}"><div>
       <div class="wf"><img src="${D.IMG[w.a]}" alt="" loading="lazy" onerror="this.outerHTML='<div class=emo>${D.EMOJI[w.a]}</div>'"><b>${esc(w.base)}</b></div>

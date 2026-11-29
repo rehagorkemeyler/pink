@@ -96,7 +96,6 @@ window.PLINK_DATA = (() => {
     { rule:'more', base:'dangerous', comp:'more dangerous', a:'shark', b:'goldfish', ex:'A shark is more dangerous than a goldfish.' },
     { rule:'more', base:'colorful', comp:'more colorful', a:'peacock', b:'chicken', ex:'A peacock is more colorful than a chicken.' },
     { rule:'more', base:'powerful', comp:'more powerful', a:'tiger', b:'cat', ex:'A tiger is more powerful than a cat.' },
-    { rule:'irregular', base:'far', comp:'farther', a:'kangaroo', b:'rabbit', ex:'A kangaroo jumps farther than a rabbit.' }
   ];
   const RULES = {
     er:        { label:'+ er',        color:'#1E88E5' },
@@ -123,7 +122,6 @@ window.PLINK_DATA = (() => {
     { t:'choose', a:'giraffe', b:'zebra', q:'A giraffe is ____ than a zebra.', opts:['more tall','taller','tallier'], ans:1 },
     { t:'choose', a:'mouse', b:'elephant', q:'A mouse is ____ than an elephant.', opts:['smaller','more small','smallest'], ans:0 },
     { t:'choose', a:'snake', b:'frog', q:'A snake is ____ than a frog.', opts:['longger','longer','more long'], ans:1 },
-    { t:'choose', a:'kangaroo', b:'rabbit', q:'A kangaroo jumps ____ than a rabbit.', opts:['farer','more far','farther'], ans:2 },
     { t:'choose', a:'ant', b:'mouse', q:'An ant is ____ than a mouse.', opts:['tinyer','tinier','more tiny'], ans:1 },
     { t:'choose', a:'whale', b:'shark', q:'A blue whale is ____ than a shark.', opts:['larger','largeer','more large'], ans:0 },
     { t:'choose', a:'lion', b:'cat', q:'A lion is ____ than a cat.', opts:['louder','more loud','loudder'], ans:0 },
@@ -147,7 +145,6 @@ window.PLINK_DATA = (() => {
     { t:'fill', a:'giraffe', b:'horse', q:'A giraffe is ____ than a horse.', adj:'tall', ans:'taller' },
     { t:'fill', a:'snail', b:'cat', q:'A snail is ____ than a cat.', adj:'slow', ans:'slower' },
     { t:'fill', a:'parrot', b:'owl', q:'A parrot is ____ than an owl.', adj:'colorful', ans:'more colorful' },
-    { t:'fill', a:'kangaroo', b:'dog', q:'A kangaroo jumps ____ than a dog.', adj:'far', ans:'farther' },
     { t:'fill', a:'gorilla', b:'monkey', q:'A gorilla is ____ than a monkey.', adj:'powerful', ans:'more powerful' },
     { t:'fill', a:'ant', b:'horse', q:'An ant is ____ than a horse.', adj:'tiny', ans:'tinier' },
     { t:'fill', a:'whale', b:'dolphin', q:'A blue whale is ____ than a dolphin.', adj:'long', ans:'longer' },
@@ -170,7 +167,6 @@ window.PLINK_DATA = (() => {
     { t:'fix', a:'peacock', b:'chicken', q:'A peacock is colorfuller than a chicken.', wrong:'colorfuller', ans:'more colorful' },
     { t:'fix', a:'ant', b:'mouse', q:'An ant is tinyer than a mouse.', wrong:'tinyer', ans:'tinier' },
     { t:'fix', a:'whale', b:'shark', q:'A blue whale is more large than a shark.', wrong:'more large', ans:'larger' },
-    { t:'fix', a:'kangaroo', b:'rabbit', q:'A kangaroo jumps farer than a rabbit.', wrong:'farer', ans:'farther' },
 
     // --- Unscramble the sentence (checks itself) ---
     { t:'scramble', a:'hippo', b:'sheep', ans:'A hippo is heavier than a sheep.' },
