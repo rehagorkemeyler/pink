@@ -22,10 +22,10 @@
   <!-- ============ LEFT PANEL ============ -->
   <aside id="left">
     <div class="brand"><span class="b1">Plink</span><span class="b2">-oh!</span><small>Animal Comparatives</small></div>
-    <div class="panel kw">
-      <h3>Key words</h3>
-      <div id="kwList"></div>
-      <div class="than">… <b>than</b> …</div>
+    <div class="panel race">
+      <h3>Race to <span id="goalN">200</span></h3>
+      <div class="finish"></div>
+      <div class="track" id="track"></div>
     </div>
     <div class="panel turnbox">
       <div class="round">Round <b id="roundNo">1</b></div>
@@ -52,6 +52,12 @@
     </div>
     <div class="panel score" id="scoreboard"></div>
   </aside>
+
+  <!-- ============ TAP TO START (turns the sound on) ============ -->
+  <section id="gate" class="screen show">
+    <button class="btn green big" id="gateBtn"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>Tap to start</button>
+    <p>Sound on! 🔊</p>
+  </section>
 
   <!-- ============ TITLE ============ -->
   <section id="title" class="screen show">
@@ -120,9 +126,9 @@
         <li><i>1</i><div><b>Answer the question.</b> Your team answers. The teacher shows the answer and taps <em class="ok">Okay</em> or <em class="no">Oops</em>.</div></li>
         <li><i>2</i><div><b>Pick a drop zone.</b> Correct answer? Choose a number at the top and drop your ball!</div></li>
         <li><i>3</i><div><b>Hit the pegs.</b> Every peg is +1 point. Lucky zones <span class="spark">✦</span> give double peg points.</div></li>
-        <li><i>4</i><div><b>Land in a bucket.</b> 10, 20 or 30 points. The buckets shuffle every turn!</div></li>
-        <li><i>5</i><div><b>Collect stars.</b> Some buckets have stars. 3 stars = a <b>Power card</b>!</div></li>
-        <li><i>6</i><div><b>Watch out!</b> Spikes take away your peg points. Mystery bubbles give surprise power-ups.</div></li>
+        <li><i>4</i><div><b>Land in a bucket.</b> The buckets shuffle every turn. Each round the board grows: 50 and 100 buckets, moving pegs and glass shields!</div></li>
+        <li><i>5</i><div><b>Collect stars.</b> 3 stars = pick a <b>Power card</b>! It works right away. Jackpot, Swap with #1, Mega bomb, Reverse…</div></li>
+        <li><i>6</i><div><b>First to 200 wins!</b> Watch out for spikes. Mystery bubbles give surprise power-ups.</div></li>
       </ol>
       <div class="keys"><b>Teacher keys:</b> <kbd>Space</kbd> show answer · <kbd>Enter</kbd> Okay · <kbd>Backspace</kbd> Oops · <kbd>1–0</kbd> drop zone · <kbd>M</kbd> music · <kbd>F</kbd> full screen · <kbd>Esc</kbd> menu</div>
       <button class="btn blue mid" data-close>Got it!</button>
@@ -142,6 +148,7 @@
   <section id="winner" class="screen">
     <div class="win-inner">
       <h1 class="logo win-title">And the winner is…</h1>
+      <p class="winsub" id="winSub"></p>
       <div class="podium" id="podium"></div>
       <div class="rest" id="restList"></div>
       <div class="title-btns">

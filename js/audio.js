@@ -9,7 +9,7 @@ window.SFX = (() => {
     'v_ready','v_go','v_correct','v_wrong','v_power_up','v_congratulations','v_you_win','v_final_round','v_its_a_tie','v_1','v_2','v_3',
     'click','select','confirm','error','question','tick','drop','open','pluck',
     'glass1','glass2','glass3','glass4','glass5','glass6','chip1','chip2','chip3','chip4',
-    'stack','shake','shuffle','spike','powerup','zap','boom','slime',
+    'stack','shake','shuffle','spike','powerup','zap','boom','slime','confirm_up',
     'j_NES12','j_PIZZA02','j_SAX02','j_STEEL02','j_NES14','j_PIZZA04','j_PIZZA01','j_SAX01','j_NES11'
   ];
   const LEVELS = [0, 0.35, 0.7, 1];
@@ -163,8 +163,48 @@ window.SFX = (() => {
   }
   function musicDuck(d) { music.duck = d; if (music.el && music.level > 0) fadeTo(music.el, musicVol(), 400); }
 
+  // bright rising arpeggio (used when a question appears / a turn starts)
+  function chime() {
+    if (sfxLevel <= 0) return;
+    if (!ctx) { play('confirm_up'); return; }
+    resume(); const t = ctx.currentTime;
+    [659.25, 783.99, 987.77, 1318.5].forEach((f, k) => { tone(f, t + k * 0.07, 0.35, 'triangle', 0.16); tone(f * 2, t + k * 0.07, 0.15, 'sine', 0.05); });
+  }
+  // glass shatter: noise crash + tinkles
+  function shatter() {
+    if (sfxLevel <= 0) return;
+    if (!ctx) { play('glass' + (1 + Math.floor(Math.random() * 6))); return; }
+    resume(); const t = ctx.currentTime, s = noiseSrc(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+    f.type = 'highpass'; f.frequency.value = 2500;
+    g.gain.setValueAtTime(0.5, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.45);
+    s.connect(f); f.connect(g); g.connect(master); s.start(t); s.stop(t + 0.5);
+    for (let i = 0; i < 7; i++) tone(2500 + Math.random() * 3500, t + Math.random() * 0.3, 0.25, 'sine', 0.06);
+    play('glass' + (1 + Math.floor(Math.random() * 6)), { gain: 0.8 });
+  }
+  // text-to-speech announcer (for phrases the voice pack does not have)
+  let ttsVoice = null;
+  function pickVoice() {
+    if (!window.speechSynthesis) return null;
+    const vs = speechSynthesis.getVoices(); if (!vs.length) return null;
+    const pref = ['Google US English', 'Samantha', 'Microsoft Aria', 'Microsoft Jenny', 'Microsoft Zira', 'Karen', 'Daniel', 'Google UK English Female'];
+    for (const p of pref) { const v = vs.find(v => v.name.includes(p)); if (v) return v; }
+    return vs.find(v => /^en[-_]US/i.test(v.lang)) || vs.find(v => /^en/i.test(v.lang)) || null;
+  }
+  if (window.speechSynthesis) speechSynthesis.onvoiceschanged = () => { ttsVoice = pickVoice(); };
+  function say(text) {
+    if (!voiceOn || sfxLevel <= 0 || !window.speechSynthesis) return;
+    try {
+      if (!ttsVoice) ttsVoice = pickVoice();
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      if (ttsVoice) { u.voice = ttsVoice; u.lang = ttsVoice.lang; } else u.lang = 'en-US';
+      u.rate = 1.02; u.pitch = 1.15; u.volume = Math.min(1, sfxLevel + 0.2);
+      speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+
   return {
-    init, play, plink, fanfare, whoosh, rollStart, rollStop,
+    init, play, plink, fanfare, whoosh, rollStart, rollStop, chime, shatter, say,
     musicPlay, musicLevel, musicDuck,
     setLevel(l) { sfxLevel = LEVELS[l]; if (master) master.gain.value = sfxLevel; },
     setVoice(v) { voiceOn = v; }

@@ -129,30 +129,44 @@ window.PLINK_DATA = (() => {
      t: compare | fill | fix | tf | choose | scramble | which | riddle | speak | act
      a, b: animal keys for photos                                        */
   const Q = [
-    // --- Compare the photos (say a sentence) ---
-    { t:'compare', a:'elephant', b:'mouse', adj:'big', ans:'An elephant is bigger than a mouse.' },
-    { t:'compare', a:'giraffe', b:'zebra', adj:'tall', ans:'A giraffe is taller than a zebra.' },
-    { t:'compare', a:'cheetah', b:'tortoise', adj:'fast', ans:'A cheetah is faster than a tortoise.' },
-    { t:'compare', a:'snail', b:'rabbit', adj:'slow', ans:'A snail is slower than a rabbit.' },
-    { t:'compare', a:'hippo', b:'sheep', adj:'heavy', ans:'A hippo is heavier than a sheep.' },
-    { t:'compare', a:'butterfly', b:'eagle', adj:'small', ans:'A butterfly is smaller than an eagle.' },
-    { t:'compare', a:'snake', b:'frog', adj:'long', ans:'A snake is longer than a frog.' },
-    { t:'compare', a:'polarbear', b:'penguin', adj:'big', ans:'A polar bear is bigger than a penguin.' },
-    { t:'compare', a:'shark', b:'goldfish', adj:'dangerous', ans:'A shark is more dangerous than a goldfish.' },
-    { t:'compare', a:'parrot', b:'duck', adj:'colorful', ans:'A parrot is more colorful than a duck.' },
-    { t:'compare', a:'gorilla', b:'monkey', adj:'strong', ans:'A gorilla is stronger than a monkey.' },
-    { t:'compare', a:'hamster', b:'cat', adj:'small', ans:'A hamster is smaller than a cat.' },
-    { t:'compare', a:'ostrich', b:'chicken', adj:'tall', ans:'An ostrich is taller than a chicken.' },
-    { t:'compare', a:'sloth', b:'monkey', adj:'lazy', ans:'A sloth is lazier than a monkey.' },
-    { t:'compare', a:'lion', b:'cat', adj:'dangerous', ans:'A lion is more dangerous than a cat.' },
-    { t:'compare', a:'bee', b:'ant', adj:'noisy', ans:'A bee is noisier than an ant.' },
-    { t:'compare', a:'peacock', b:'chicken', adj:'beautiful', ans:'A peacock is more beautiful than a chicken.' },
-    { t:'compare', a:'rhino', b:'pig', adj:'heavy', ans:'A rhino is heavier than a pig.' },
-    { t:'compare', a:'crocodile', b:'frog', adj:'scary', ans:'A crocodile is scarier than a frog.' },
-    { t:'compare', a:'dolphin', b:'goldfish', adj:'intelligent', ans:'A dolphin is more intelligent than a goldfish.' },
-    { t:'compare', a:'kangaroo', b:'rabbit', adj:'big', ans:'A kangaroo is bigger than a rabbit.' },
+    // --- Choose the right form (checks itself) ---
+    { t:'choose', a:'whale', b:'dolphin', q:'A blue whale is ____ than a dolphin.', opts:['big','bigger','more big'], ans:1 },
+    { t:'choose', a:'shark', b:'goldfish', q:'A shark is ____ than a goldfish.', opts:['dangerouser','more dangerous','dangerous'], ans:1 },
+    { t:'choose', a:'sloth', b:'monkey', q:'A sloth is ____ than a monkey.', opts:['lazyer','more lazy','lazier'], ans:2 },
+    { t:'choose', a:'dog', b:'snake', q:'A dog is a ____ pet than a snake.', opts:['better','gooder','more good'], ans:0 },
+    { t:'choose', a:'rhino', b:'goat', q:'A rhino is ____ than a goat.', opts:['heavyer','heavier','more heavy'], ans:1 },
+    { t:'choose', a:'cheetah', b:'lion', q:'A cheetah is ____ a lion.', opts:['faster than','faster then','more fast than'], ans:0 },
+    { t:'choose', a:'hippo', b:'pig', q:'A hippo is ____ than a pig.', opts:['biger','more big','bigger'], ans:2 },
+    { t:'choose', a:'peacock', b:'chicken', q:'A peacock is ____ than a chicken.', opts:['more beautiful','beautifuler','beautiful'], ans:0 },
+    { t:'choose', a:'tiger', b:'cat', q:'A tiger is ____ than a cat.', opts:['strong','stronger','strongger'], ans:1 },
+    { t:'choose', a:'tortoise', b:'horse', q:'A tortoise is ____ than a horse.', opts:['slowier','slower','more slow'], ans:1 },
+    { t:'choose', a:'parrot', b:'owl', q:'A parrot is ____ than an owl.', opts:['noisier','noisyer','more noisy'], ans:0 },
+    { t:'choose', a:'polarbear', b:'camel', q:"A polar bear's home is ____ than a camel's home.", opts:['colder','more cold','coldier'], ans:0 },
+    { t:'choose', a:'giraffe', b:'zebra', q:'A giraffe is ____ than a zebra.', opts:['more tall','taller','tallier'], ans:1 },
+    { t:'choose', a:'mouse', b:'elephant', q:'A mouse is ____ than an elephant.', opts:['smaller','more small','smallest'], ans:0 },
+    { t:'choose', a:'snake', b:'frog', q:'A snake is ____ than a frog.', opts:['longger','longer','more long'], ans:1 },
+    { t:'choose', a:'dolphin', b:'goldfish', q:'A dolphin is ____ than a goldfish.', opts:['intelligenter','more intelligent','intelligent'], ans:1 },
+    { t:'choose', a:'crocodile', b:'duck', q:'A crocodile is ____ than a duck.', opts:['scaryer','more scary','scarier'], ans:2 },
+    { t:'choose', a:'monkey', b:'cow', q:'A monkey is ____ than a cow.', opts:['funnyer','funnier','more funny'], ans:1 },
+    { t:'choose', a:'camel', b:'penguin', q:"A camel's home is ____ than a penguin's home.", opts:['hoter','hotter','more hot'], ans:1 },
+    { t:'choose', a:'shark', b:'cat', q:'A shark is a ____ pet than a cat!', opts:['badder','worse','more bad'], ans:1 },
+    { t:'choose', a:'kangaroo', b:'rabbit', q:'A kangaroo jumps ____ than a rabbit.', opts:['farer','more far','farther'], ans:2 },
+    { t:'choose', a:'panda', b:'crocodile', q:'A panda is ____ than a crocodile.', opts:['cuter','cuteer','more cute'], ans:0 },
+    { t:'choose', a:'chameleon', b:'mouse', q:'A chameleon is ____ than a mouse.', opts:['colorfuller','more colorful','colorful'], ans:1 },
+    { t:'choose', a:'hippo', b:'giraffe', q:'A hippo is ____ than a giraffe.', opts:['fater','fatter','more fat'], ans:1 },
+    { t:'choose', a:'dog', b:'wolf', q:'A dog is ____ than a wolf.', opts:['friendlier','friendlyer','friendly'], ans:0 },
+    { t:'choose', a:'ant', b:'mouse', q:'An ant is ____ than a mouse.', opts:['tinyer','tinier','more tiny'], ans:1 },
+    { t:'choose', a:'koala', b:'monkey', q:'A koala is ____ than a monkey.', opts:['sleepier','sleepyer','sleepy'], ans:0 },
+    { t:'choose', a:'whale', b:'shark', q:'A blue whale is ____ than a shark.', opts:['larger','largeer','more large'], ans:0 },
+    { t:'choose', a:'pig', b:'sheep', q:'A pig is ____ than a sheep.', opts:['smartter','smarter','more smart'], ans:1 },
+    { t:'choose', a:'flamingo', b:'elephant', q:"A flamingo's legs are ____ than an elephant's legs.", opts:['thiner','thinner','more thin'], ans:1 },
+    { t:'choose', a:'lion', b:'cat', q:'A lion is ____ than a cat.', opts:['louder','more loud','loudder'], ans:0 },
+    { t:'choose', a:'gorilla', b:'monkey', q:'A gorilla is ____ a monkey.', opts:['heavier than','heavier that','more heavy than'], ans:0 },
+    { t:'choose', a:'eagle', b:'chicken', q:'An eagle is a ____ flyer than a chicken.', opts:['better','more good','gooder'], ans:0 },
+    { t:'choose', a:'bee', b:'ant', q:'A bee is ____ than an ant.', opts:['busyer','busier','more busy'], ans:1 },
+    { t:'choose', a:'goat', b:'cow', q:'A goat is ____ than a cow.', opts:['playfuler','more playful','playful'], ans:1 },
 
-    // --- Fill the gap ---
+    // --- Fill the gap (the adjective is given) ---
     { t:'fill', a:'cheetah', b:'horse', q:'A cheetah is ____ than a horse.', adj:'fast', ans:'faster' },
     { t:'fill', a:'elephant', b:'hippo', q:'An elephant is ____ than a hippo.', adj:'heavy', ans:'heavier' },
     { t:'fill', a:'mouse', b:'hamster', q:'A mouse is ____ than a hamster.', adj:'small', ans:'smaller' },
@@ -170,6 +184,16 @@ window.PLINK_DATA = (() => {
     { t:'fill', a:'camel', b:'penguin', q:"A camel's home is ____ than a penguin's home.", adj:'hot', ans:'hotter' },
     { t:'fill', a:'whale', b:'elephant', q:'A blue whale is ____ than an elephant.', adj:'heavy', ans:'heavier' },
     { t:'fill', a:'chameleon', b:'mouse', q:'A chameleon is ____ than a mouse.', adj:'colorful', ans:'more colorful' },
+    { t:'fill', a:'rabbit', b:'tortoise', q:'A rabbit is ____ than a tortoise.', adj:'fast', ans:'faster' },
+    { t:'fill', a:'giraffe', b:'horse', q:'A giraffe is ____ than a horse.', adj:'tall', ans:'taller' },
+    { t:'fill', a:'snail', b:'cat', q:'A snail is ____ than a cat.', adj:'slow', ans:'slower' },
+    { t:'fill', a:'hippo', b:'pig', q:'A hippo is ____ than a pig.', adj:'fat', ans:'fatter' },
+    { t:'fill', a:'crocodile', b:'frog', q:'A crocodile is ____ than a frog.', adj:'scary', ans:'scarier' },
+    { t:'fill', a:'monkey', b:'sheep', q:'A monkey is ____ than a sheep.', adj:'funny', ans:'funnier' },
+    { t:'fill', a:'parrot', b:'duck', q:'A parrot is ____ than a duck.', adj:'colorful', ans:'more colorful' },
+    { t:'fill', a:'kangaroo', b:'dog', q:'A kangaroo jumps ____ than a dog.', adj:'far', ans:'farther' },
+    { t:'fill', a:'dolphin', b:'goldfish', q:'A dolphin is ____ than a goldfish.', adj:'intelligent', ans:'more intelligent' },
+    { t:'fill', a:'panda', b:'snake', q:'A panda is ____ than a snake.', adj:'cute', ans:'cuter' },
 
     // --- Spot the mistake ---
     { t:'fix', a:'giraffe', b:'zebra', q:'A giraffe is more tall than a zebra.', wrong:'more tall', ans:'taller' },
@@ -183,35 +207,16 @@ window.PLINK_DATA = (() => {
     { t:'fix', a:'hippo', b:'pig', q:'A hippo is heavyer than a pig.', wrong:'heavyer', ans:'heavier' },
     { t:'fix', a:'lion', b:'fox', q:'A lion is stronger that a fox.', wrong:'that', ans:'than' },
     { t:'fix', a:'camel', b:'polarbear', q:"A camel's home is hoter than a polar bear's home.", wrong:'hoter', ans:'hotter' },
+    { t:'fix', a:'rhino', b:'goat', q:'A rhino is more heavy than a goat.', wrong:'more heavy', ans:'heavier' },
+    { t:'fix', a:'snake', b:'frog', q:'A snake is longger than a frog.', wrong:'longger', ans:'longer' },
+    { t:'fix', a:'panda', b:'crocodile', q:'A panda is cuteer than a crocodile.', wrong:'cuteer', ans:'cuter' },
+    { t:'fix', a:'shark', b:'dog', q:'A shark is a badder pet than a dog.', wrong:'badder', ans:'worse' },
+    { t:'fix', a:'parrot', b:'duck', q:'A parrot is colorfuller than a duck.', wrong:'colorfuller', ans:'more colorful' },
+    { t:'fix', a:'monkey', b:'cow', q:'A monkey is funnyer than a cow.', wrong:'funnyer', ans:'funnier' },
+    { t:'fix', a:'tiger', b:'cat', q:'A tiger is stronger then a cat.', wrong:'then', ans:'than' },
+    { t:'fix', a:'peacock', b:'chicken', q:'A peacock is beautifuler than a chicken.', wrong:'beautifuler', ans:'more beautiful' },
 
-    // --- True or false? ---
-    { t:'tf', a:'snail', b:'rabbit', q:'A snail is faster than a rabbit.', tf:false, ans:'A snail is slower than a rabbit.' },
-    { t:'tf', a:'elephant', b:'mouse', q:'An elephant is heavier than a mouse.', tf:true, ans:'An elephant is heavier than a mouse.' },
-    { t:'tf', a:'giraffe', b:'horse', q:'A giraffe is shorter than a horse.', tf:false, ans:'A giraffe is taller than a horse.' },
-    { t:'tf', a:'penguin', b:'polarbear', q:'A penguin is smaller than a polar bear.', tf:true, ans:'A penguin is smaller than a polar bear.' },
-    { t:'tf', a:'goldfish', b:'shark', q:'A goldfish is more dangerous than a shark.', tf:false, ans:'A shark is more dangerous than a goldfish.' },
-    { t:'tf', a:'koala', b:'gorilla', q:'A koala is bigger than a gorilla.', tf:false, ans:'A koala is smaller than a gorilla.' },
-    { t:'tf', a:'ostrich', b:'chicken', q:'An ostrich is taller than a chicken.', tf:true, ans:'An ostrich is taller than a chicken.' },
-    { t:'tf', a:'dolphin', b:'whale', q:'A dolphin is smaller than a blue whale.', tf:true, ans:'A dolphin is smaller than a blue whale.' },
-    { t:'tf', a:'bee', b:'horse', q:'A bee is bigger than a horse.', tf:false, ans:'A bee is smaller than a horse.' },
-    { t:'tf', a:'cheetah', b:'tortoise', q:'A cheetah is slower than a tortoise.', tf:false, ans:'A cheetah is faster than a tortoise.' },
-    { t:'tf', a:'owl', b:'parrot', q:'An owl is quieter than a parrot.', tf:true, ans:'An owl is quieter than a parrot.' },
-
-    // --- Choose the right word ---
-    { t:'choose', a:'whale', b:'dolphin', q:'A blue whale is ____ than a dolphin.', opts:['big','bigger','more big'], ans:1 },
-    { t:'choose', a:'shark', b:'goldfish', q:'A shark is ____ than a goldfish.', opts:['dangerouser','more dangerous','dangerous'], ans:1 },
-    { t:'choose', a:'sloth', b:'monkey', q:'A sloth is ____ than a monkey.', opts:['lazyer','more lazy','lazier'], ans:2 },
-    { t:'choose', a:'dog', b:'snake', q:'A dog is a ____ pet than a snake.', opts:['better','gooder','more good'], ans:0 },
-    { t:'choose', a:'rhino', b:'goat', q:'A rhino is ____ than a goat.', opts:['heavyer','heavier','more heavy'], ans:1 },
-    { t:'choose', a:'cheetah', b:'lion', q:'A cheetah is ____ a lion.', opts:['faster than','faster then','more fast than'], ans:0 },
-    { t:'choose', a:'hippo', b:'pig', q:'A hippo is ____ than a pig.', opts:['biger','more big','bigger'], ans:2 },
-    { t:'choose', a:'peacock', b:'chicken', q:'A peacock is ____ than a chicken.', opts:['more beautiful','beautifuler','beautiful'], ans:0 },
-    { t:'choose', a:'tiger', b:'cat', q:'A tiger is ____ than a cat.', opts:['strong','stronger','strongger'], ans:1 },
-    { t:'choose', a:'tortoise', b:'horse', q:'A tortoise is ____ than a horse.', opts:['slowier','slower','more slow'], ans:1 },
-    { t:'choose', a:'parrot', b:'owl', q:'A parrot is ____ than an owl.', opts:['noisier','noisyer','more noisy'], ans:0 },
-    { t:'choose', a:'polarbear', b:'camel', q:"A polar bear's home is ____ than a camel's home.", opts:['colder','more cold','coldier'], ans:0 },
-
-    // --- Unscramble the sentence ---
+    // --- Unscramble the sentence (checks itself) ---
     { t:'scramble', a:'hippo', b:'sheep', ans:'A hippo is heavier than a sheep.' },
     { t:'scramble', a:'giraffe', b:'elephant', ans:'A giraffe is taller than an elephant.' },
     { t:'scramble', a:'rabbit', b:'tortoise', ans:'A rabbit is faster than a tortoise.' },
@@ -220,65 +225,24 @@ window.PLINK_DATA = (() => {
     { t:'scramble', a:'mouse', b:'cat', ans:'A mouse is smaller than a cat.' },
     { t:'scramble', a:'parrot', b:'duck', ans:'A parrot is more colorful than a duck.' },
     { t:'scramble', a:'koala', b:'dog', ans:'A koala is sleepier than a dog.' },
-
-    // --- Which one? (answer with a full sentence) ---
-    { t:'which', a:'whale', b:'shark', adj:'big', q:'Which is bigger?', ans:'A blue whale is bigger than a shark.' },
-    { t:'which', a:'horse', b:'cow', adj:'fast', q:'Which is faster?', ans:'A horse is faster than a cow.' },
-    { t:'which', a:'crocodile', b:'duck', adj:'dangerous', q:'Which is more dangerous?', ans:'A crocodile is more dangerous than a duck.' },
-    { t:'which', a:'giraffe', b:'camel', adj:'tall', q:'Which is taller?', ans:'A giraffe is taller than a camel.' },
-    { t:'which', a:'gorilla', b:'monkey', adj:'heavy', q:'Which is heavier?', ans:'A gorilla is heavier than a monkey.' },
-    { t:'which', a:'panda', b:'snake', adj:'cute', q:'Which is cuter? (Your opinion!)', ans:'A panda is cuter than a snake. (Any full sentence is OK!)', open:true },
-    { t:'which', a:'ant', b:'bee', adj:'small', q:'Which is smaller?', ans:'An ant is smaller than a bee.' },
-    { t:'which', a:'sloth', b:'squirrel', adj:'slow', q:'Which is slower?', ans:'A sloth is slower than a squirrel.' },
-    { t:'which', a:'dolphin', b:'cat', adj:'good', q:'Which is a better swimmer?', ans:'A dolphin is a better swimmer than a cat.' },
-    { t:'which', a:'butterfly', b:'eagle', adj:'light', q:'Which is lighter?', ans:'A butterfly is lighter than an eagle.' },
-
-    // --- Who am I? (photo is hidden) ---
-    { t:'riddle', a:'giraffe', clues:["I'm taller than an elephant.","My neck is longer than a horse's neck.","I'm slower than a cheetah."], ans:'a giraffe' },
-    { t:'riddle', a:'cheetah', clues:["I'm faster than a lion.","I'm smaller than a tiger.","I have black spots."], ans:'a cheetah' },
-    { t:'riddle', a:'penguin', clues:["I'm smaller than a polar bear.","I'm a better swimmer than an eagle.","I'm a bird, but I can't fly!"], ans:'a penguin' },
-    { t:'riddle', a:'elephant', clues:["I'm heavier than a hippo.","My ears are bigger than a rabbit's ears.","I have a very long nose."], ans:'an elephant' },
-    { t:'riddle', a:'sloth', clues:["I'm lazier than a cat.","I'm slower than a monkey.","I sleep in trees all day."], ans:'a sloth' },
-    { t:'riddle', a:'hamster', clues:["I'm smaller than a cat.","I'm bigger than a mouse.","I'm a popular pet. I love my wheel!"], ans:'a hamster' },
-    { t:'riddle', a:'flamingo', clues:["I'm taller than a duck.","My legs are longer than a chicken's legs.","I'm pink!"], ans:'a flamingo' },
-    { t:'riddle', a:'kangaroo', clues:["I'm taller than a rabbit.","I jump farther than a dog.","I live in Australia."], ans:'a kangaroo' },
-    { t:'riddle', a:'owl', clues:["I'm quieter than a parrot.","My eyes are bigger than a chicken's eyes.","I fly at night."], ans:'an owl' },
-    { t:'riddle', a:'whale', clues:["I'm bigger than a shark.","I'm heavier than an elephant.","I live in the sea, but I'm not a fish!"], ans:'a blue whale' },
-
-    // --- Speaking challenge (open) ---
-    { t:'speak', a:'cat', b:'dog', words:['cuter','friendlier','smarter'], ans:'Example: A dog is friendlier than a cat.' },
-    { t:'speak', a:'lion', b:'tiger', words:['stronger','more dangerous','more beautiful'], ans:'Example: A tiger is more beautiful than a lion.' },
-    { t:'speak', a:'panda', b:'polarbear', words:['bigger','cuter','lazier'], ans:'Example: A panda is lazier than a polar bear.' },
-    { t:'speak', a:'rabbit', b:'hamster', words:['smaller','faster','cuter'], ans:'Example: A hamster is smaller than a rabbit.' },
-    { t:'speak', a:'monkey', b:'gorilla', words:['funnier','stronger','heavier'], ans:'Example: A monkey is funnier than a gorilla.' },
-    { t:'speak', a:'frog', b:'chameleon', words:['more colorful','smaller','scarier'], ans:'Example: A chameleon is more colorful than a frog.' },
-    { t:'speak', a:'horse', b:'donkey', words:['faster','bigger','better'], ans:'Example: A horse is faster than a donkey.' },
-
-    // --- Act it out! (fun bonus) ---
-    { t:'act', a:'elephant', b:'mouse', q:'Show the class: be BIGGER than an elephant... now be SMALLER than a mouse!', ans:'Great acting? Then press Okay!' },
-    { t:'act', a:'lion', b:'mouse', q:'Make a sound LOUDER than a lion... now QUIETER than a mouse!', ans:'Great acting? Then press Okay!' },
-    { t:'act', a:'snail', b:'cheetah', q:'Move your arms SLOWER than a snail... now FASTER than a cheetah!', ans:'Great acting? Then press Okay!' },
-    { t:'act', a:'monkey', b:'sloth', q:'Make a face FUNNIER than a monkey... now SLEEPIER than a sloth!', ans:'Great acting? Then press Okay!' }
+    { t:'scramble', a:'tiger', b:'cat', ans:'A tiger is stronger than a cat.' },
+    { t:'scramble', a:'whale', b:'dolphin', ans:'A whale is bigger than a dolphin.' },
+    { t:'scramble', a:'goldfish', b:'shark', ans:'A goldfish is a better pet than a shark.' },
+    { t:'scramble', a:'snail', b:'rabbit', ans:'A snail is slower than a rabbit.' }
   ];
 
   const TYPES = {
-    compare:  { label:'Compare them!',      color:'#1E88E5', hint:'Say a full sentence with the word.' },
-    fill:     { label:'Fill the gap',       color:'#8E24AA', hint:'Say the missing word.' },
-    fix:      { label:'Spot the mistake',   color:'#E53935', hint:'Find the mistake and fix it.' },
-    tf:       { label:'True or false?',     color:'#00897B', hint:'Tap TRUE or FALSE.' },
-    choose:   { label:'Choose the word',    color:'#F4511E', hint:'Tap the correct answer.' },
-    scramble: { label:'Unscramble it',      color:'#3949AB', hint:'Tap the words in the right order.' },
-    which:    { label:'Which one?',         color:'#00ACC1', hint:'Answer with a full sentence.' },
-    riddle:   { label:'Who am I?',          color:'#6D4C41', hint:'Read the clues. Guess the animal!' },
-    speak:    { label:'Speaking challenge', color:'#43A047', hint:'Use one of the words.' },
-    act:      { label:'Act it out!',        color:'#D81B60', hint:'The whole team acts!' }
+    choose:   { label:'Choose the right word', color:'#F4511E', hint:'Tap the correct comparative.' },
+    fill:     { label:'Fill the gap',          color:'#8E24AA', hint:'Say the comparative of the word.' },
+    fix:      { label:'Spot the mistake',      color:'#E53935', hint:'Find the mistake and fix it.' },
+    scramble: { label:'Unscramble it',         color:'#3949AB', hint:'Tap the words in the right order.' }
   };
 
   const MUSIC = [
-    { id:'jungle-thriller', name:'Jungle Thriller', file:'assets/music/jungle-thriller.mp3', page:'https://opengameart.org/content/jungle-thriller' },
-    { id:'quiet-spy', name:'The Quiet Spy', file:'assets/music/quiet-spy.mp3', page:'https://opengameart.org/content/8-bit-the-quiet-spy' },
-    { id:'tense-loop', name:'Tense Loop', file:'assets/music/tense-loop.mp3', page:'https://opengameart.org/content/tense-future-loop' },
-    { id:'joyful-jungle', name:'Joyful Jungle', file:'assets/music/joyful-jungle.mp3', page:'https://opengameart.org/content/joyful-jungle' }
+    { id:'joyful-jungle', name:'Joyful Jungle', file:'assets/music/joyful-jungle.mp3', page:'https://opengameart.org/content/joyful-jungle' },
+    { id:'back-in-the-80s', name:'Back In The 80s', file:'assets/music/back-in-the-80s.mp3', page:'https://opengameart.org/content/happy-pop-electronic-collection' },
+    { id:'happy-beat', name:'Happy Beat', file:'assets/music/happy-beat.mp3', page:'https://opengameart.org/content/happy-beat-0' },
+    { id:'jungle-thriller', name:'Jungle Thriller', file:'assets/music/jungle-thriller.mp3', page:'https://opengameart.org/content/jungle-thriller' }
   ];
   const WIN_MUSIC = 'assets/music/jungle-climax.mp3';
 

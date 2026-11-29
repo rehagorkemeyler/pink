@@ -102,8 +102,8 @@ body.teacher .team .edit{display:flex}
 #overlay>*{pointer-events:auto}
 #banner{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%) scale(0);font-family:var(--head);font-size:104px;white-space:nowrap;color:#fff;-webkit-text-stroke:10px var(--navy);paint-order:stroke fill;text-shadow:0 9px 0 var(--navy);pointer-events:none;z-index:5;text-align:center;line-height:1}
 #banner small{display:block;font-size:50px;-webkit-text-stroke:7px var(--navy);margin-top:14px}
-#banner.go{animation:banner 1.9s cubic-bezier(.2,1.4,.4,1) forwards}
-@keyframes banner{0%{transform:translate(-50%,-50%) scale(0) rotate(-8deg)}18%{transform:translate(-50%,-50%) scale(1.1) rotate(2deg)}30%,78%{transform:translate(-50%,-50%) scale(1) rotate(0)}100%{transform:translate(-50%,-50%) scale(0) rotate(6deg);opacity:0}}
+#banner.go{animation:banner 3.2s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes banner{0%{transform:translate(-50%,-50%) scale(0) rotate(-8deg)}10%{transform:translate(-50%,-50%) scale(1.12) rotate(2deg)}17%,86%{transform:translate(-50%,-50%) scale(1) rotate(0)}100%{transform:translate(-50%,-50%) scale(0) rotate(6deg);opacity:0}}
 
 /* turn intro */
 .intro{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 45%,rgba(255,255,255,.35),rgba(20,40,140,.55));animation:fadein .3s}
@@ -191,7 +191,7 @@ body.teacher .team .edit{display:flex}
 .card .b .ic{font-size:96px;line-height:1.1}
 .card .b h4{margin:8px 0 6px;font-family:var(--head);font-weight:400;font-size:38px;line-height:1;color:var(--navy)}
 .card .b p{margin:0;font-size:22px;font-weight:600;color:#445}
-.card.dim{opacity:.4;filter:grayscale(.6)}
+.card.dim .f,.card.dim .b{opacity:.45}
 .targets{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
 .targets .btn{font-size:34px}
 
@@ -299,3 +299,40 @@ kbd{background:#fff;border:3px solid var(--navy);border-radius:8px;padding:0 8px
 
 #fx{position:absolute;inset:0;width:1920px;height:1080px;pointer-events:none;z-index:40}
 @media (prefers-reduced-motion:reduce){.logo span,.bub,.tset .ball,.pod .ball,#bg .paws{animation:none}}
+
+/* race to 200 */
+.race{flex:1;padding:16px 18px 18px;display:flex;flex-direction:column}
+.race h3{margin:0 0 8px;font-family:var(--head);font-weight:400;font-size:40px;color:#fff;-webkit-text-stroke:6px var(--navy);paint-order:stroke fill;text-shadow:0 4px 0 var(--navy)}
+.race h3 span{color:var(--yellow)}
+.finish{height:26px;border:4px solid var(--navy);border-radius:10px;background:repeating-conic-gradient(#1B1E5C 0 25%,#fff 0 50%) 0 0/22px 22px}
+.track{flex:1;display:grid;grid-template-columns:repeat(5,1fr);gap:10px;padding:8px 2px 0}
+.lane{position:relative}
+.lane .rail{position:absolute;left:50%;top:0;bottom:0;width:22px;margin-left:-11px;border-radius:11px;background:color-mix(in srgb,var(--tc) 28%,#fff);border:3px solid var(--navy)}
+.runner{position:absolute;left:50%;bottom:0;transform:translate(-50%,50%);display:flex;flex-direction:column;align-items:center;transition:bottom 1.4s cubic-bezier(.3,1.3,.5,1);z-index:2}
+.runner .rb{width:56px;height:56px;border-radius:50%;border:4px solid var(--navy);background-size:cover;box-shadow:0 4px 0 var(--navy)}
+.runner b{font-family:var(--head);font-weight:400;font-size:28px;color:#fff;-webkit-text-stroke:5px var(--navy);paint-order:stroke fill;margin-top:-6px}
+/* tap to start */
+#gate{flex-direction:column;align-items:center;justify-content:center;gap:24px;background:radial-gradient(900px 600px at 50% 45%,#FFE27A,#FFA41B 70%);z-index:60}
+#gate p{font-family:var(--head);font-size:44px;color:#fff;-webkit-text-stroke:7px var(--navy);paint-order:stroke fill;margin:0}
+#gateBtn{font-size:84px;padding:30px 80px;animation:pulse 1.4s infinite}
+#gateBtn svg{width:80px;height:80px}
+/* level up */
+.levelup{background:radial-gradient(circle at 50% 45%,#FF5C8A,#7C1FD6)}
+.levelup .lvtag{font-size:60px;margin:0;color:var(--yellow)}
+.levelup h2{margin:16px 0 0;font-family:var(--head);font-weight:400;font-size:84px;color:#fff;-webkit-text-stroke:10px var(--navy);paint-order:stroke fill;text-shadow:0 8px 0 var(--navy);text-align:center;animation:pop2 .6s cubic-bezier(.2,1.5,.4,1)}
+.levelup p:last-child{font-size:50px;text-align:center;max-width:900px}
+/* power cards */
+.cards.c4 .card{width:205px;height:300px}
+.cards.c5 .card{width:168px;height:260px}
+.cards.c5 .card .b p{font-size:18px}
+.cards.c5{gap:18px}
+.cards.c5 .card .b .ic{font-size:64px}
+.cards.c5 .card .b h4{font-size:27px}
+.cards.c5 .card .f span{font-size:100px}
+.card.chosen{animation:wiggle .25s infinite}
+.card.chosen .f,.card.chosen .b{box-shadow:0 10px 0 var(--navy),0 0 0 8px #FFE45C,0 0 40px 10px rgba(255,228,92,.8)}
+.card.chosen.flip{animation:none;transform:rotateY(180deg) scale(1.12)}
+@keyframes wiggle{25%{transform:rotate(-4deg) scale(1.08)}75%{transform:rotate(4deg) scale(1.08)}}
+#boardWrap.quake{animation:quake .7s}
+@keyframes quake{10%,50%,90%{transform:translate(-14px,6px) rotate(-1deg)}30%,70%{transform:translate(14px,-6px) rotate(1deg)}}
+.winsub{margin:-14px 0 0;font-family:var(--head);font-size:46px;color:var(--navy)}

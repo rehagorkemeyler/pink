@@ -18,17 +18,20 @@ You can also double-click `index.html` to play straight from your computer.
 - True/false, choose-the-word and unscramble cards check themselves; the teacher can still override.
 - Drop the ball by clicking a number at the top, or press keys **1–9, 0**.
 - **Esc** opens the menu (skip turn, end game, key words). **M** turns music on/off.
-- The game clock (default 35 min) ends with a FINAL ROUND so every team gets the same number of turns.
+- The first team to reach 200 points wins (change it in Options), then the podium appears.
 
 ## What's inside (Plink-oh! elements)
-Drop zones (5/7/10), pegs (+1 each, they pop), lucky zones (pegs ×2), shuffling 10/20/30 buckets,
-star buckets (3 stars = power card), spikes (lose your peg points), mystery bubbles (Giant ball, Multi-ball,
-Golden pegs, Magnet, Double bucket, Ghost ball), power cards (Steal, Swap, Give, Bonus, Jackpot, Bomb),
-teacher mode (fix scores), low-scores mode, question timer, 10 question types, 111 questions.
+Drop zones (5/7/10), pegs (+1 each, they pop), lucky zones (pegs ×2), shuffling buckets, spikes (lose your peg points),
+mystery bubbles (Giant ball, Multi-ball, Golden pegs, Magnet, Double bucket, Ghost ball).
+The board grows every round: round 2 adds a 50 bucket and moving pegs, round 3 a 100 bucket and a glass shield,
+round 4 more moving pegs and two glass shields.
+Star buckets: 3 stars = pick a power card (3 to 5 cards). Cards work right away: bonus drops, Jackpot, Double it,
+Swap with #1, Copycat, Robin Hood, Black hole, Reverse, Score storm, Mega bomb, Bomb, Back to zero, Steal, Be kind.
+93 questions that only test comparative forms: choose the word, fill the gap, spot the mistake, unscramble.
 
 ## Credits
 - Animal photos: Wikimedia Commons (free licences). They load from the internet; without internet the game shows animal icons.
-- Music: OpenGameArt, CC0 ("Jungle Thriller", "The Quiet Spy", "Tense Future Loop", "Joyful Jungle").
+- Music: OpenGameArt, CC0 ("Joyful Jungle", "Back In The 80s" by HoliznaCC0, "Happy Beat", "Jungle Thriller").
 - Sound effects and game-show voice: Kenney (kenney.nl), CC0.
 - Fonts: Lilita One, Fredoka, Bree Serif (SIL Open Font License).
 - Physics: Matter.js (MIT).
