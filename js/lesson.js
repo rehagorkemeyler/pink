@@ -12,10 +12,10 @@ const photo = (k, cls = '') => `<div class="lp ${cls}"><img src="${D.IMG[k]}" al
 const art = k => (/^[aeiou]/i.test(D.nameOf(k)) ? 'An ' : 'A ') + D.nameOf(k);
 
 /* ---------------- step bar ---------------- */
-const STEPS = [['warmup', 'Warm-up'], ['race', 'Key Words'], ['title', 'Plink-oh!']];
+const STEPS = [['warmup', ''], ['race', 'Key Words'], ['title', 'Plink-oh!']];
 function stepBar(cur) {
   return `<nav class="stepbar">${STEPS.map(([id, label], i) =>
-    `<button class="${id === cur ? 'on' : ''}" data-step="${id}"><i>${i + 1}</i>${label}</button>`).join('<span class="sep"></span>')}</nav>`;
+    `<button class="${id === cur ? 'on' : ''}${label ? '' : ' num'}" data-step="${id}"><i>${i + 1}</i>${label}</button>`).join('<span class="sep"></span>')}</nav>`;
 }
 function goStep(id) {
   A.init(); A.play('click');
