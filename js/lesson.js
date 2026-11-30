@@ -58,14 +58,14 @@ function renderWarm() {
       <div class="askrow">
         <div class="ask">Which one is <b>${esc(p.adj)}</b>?</div>
       </div>
-      <div class="model ${W.shown ? 'show' : ''}">${esc(art(p.a))} is <b>${esc(p.comp)}</b> than ${esc(art(p.b).toLowerCase())}.</div>
+      <div class="model word ${W.shown ? 'show' : ''}"><b>${esc(p.comp)}</b></div>
       <div class="wnav">
         <button class="btn yellow sq" id="wPrev" aria-label="Previous" ${W.i === 0 ? 'disabled' : ''}><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button>
-        <button class="btn green" id="wShow">${W.shown ? 'Hide the sentence' : 'Show the sentence'}</button>
+        <button class="btn green" id="wShow">${W.shown ? 'Hide the answer' : 'Show the answer'}</button>
         <span class="wcount">${W.i + 1} / ${PAIRS.length}</span>
         <button class="btn yellow sq" id="wNext" aria-label="Next" ${W.i === PAIRS.length - 1 ? 'disabled' : ''}><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button>
       </div>
-      <p class="hintline">Teacher: ask first, let them guess, then show the sentence. Keys: ← → and Space.</p>
+      <p class="hintline">Teacher: Ss say the sentence first, then show the answer. Keys: ← → and Space.</p>
     </div>`;
   $('#wPrev').onclick = () => warmGo(-1);
   $('#wNext').onclick = () => warmGo(1);

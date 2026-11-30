@@ -30,7 +30,7 @@ const OPTS = [
   { k: 'sfxVol', label: 'Sounds', vals: [2, 3, 0, 1], fmt: LV },
   { k: 'voice', label: 'Game-show voice', vals: [true, false] },
   { k: 'zones', label: 'Drop zones', vals: [10, 7, 5] },
-  { k: 'target', label: 'Winning score', sub: 'First team to reach it wins', vals: [200, 150, 250, 300, 100], fmt: v => v + ' points' }
+  { k: 'target', label: 'Winning score', sub: 'First team to reach it wins', vals: [300, 250, 200, 150, 100], fmt: v => v + ' points' }
 ];
 const DEF = {}; OPTS.forEach(o => DEF[o.k] = o.vals[0]);
 const S = Object.assign({}, DEF, store.get('settings', {}));

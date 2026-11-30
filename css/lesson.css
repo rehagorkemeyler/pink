@@ -175,3 +175,4 @@
 #race .donebox p{font-size:60px}
 #race .donebox p.big{font-size:96px}
 #race .re .title-btns{transform:scale(1.35)}
+.model.word{font-family:var(--head);font-size:84px;padding:4px 60px 12px;line-height:1.1}
